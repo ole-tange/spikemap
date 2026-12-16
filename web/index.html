@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World population in 3D</title>
+<meta name="claude:search" content="Interactive 3D spike map of world population density: every 5 km cell is raised by its population and coloured from green through yellow to red. Rotate, tilt and zoom with keyboard or mouse, move a time slider from 1975 to 2030, click a country to highlight it and see city names and populations. Shown as a rotating globe or a flat map with a light sea, grid lines and green land.">
+<style id="fonts">
+/* Fontsource 5.3.1 woff2 via jsDelivr (pinned; no Google). make standalone inlines these URLs as data: from downloads/fonts/ */
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/red-hat-display@5.3.1/files/red-hat-display-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/red-hat-display@5.3.1/files/red-hat-display-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/red-hat-display@5.3.1/files/red-hat-display-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/red-hat-display@5.3.1/files/red-hat-display-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/red-hat-text@5.3.1/files/red-hat-text-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/red-hat-text@5.3.1/files/red-hat-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/red-hat-text@5.3.1/files/red-hat-text-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/red-hat-text@5.3.1/files/red-hat-text-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Antonio";font-style:normal;font-weight:300;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/antonio@5.3.1/files/antonio-latin-ext-300-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Antonio";font-style:normal;font-weight:300;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/antonio@5.3.1/files/antonio-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Antonio";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/antonio@5.3.1/files/antonio-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Antonio";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/antonio@5.3.1/files/antonio-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{color-scheme:light dark;--panel:light-dark(rgba(255,255,255,.9),rgba(14,24,40,.88));--ink:light-dark(#0e2233,#e8f0f6);--mute:light-dark(#4d6375,#9db1c2);--acc:#c8423c;--line:light-dark(#d5e0e8,#2a3a50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#dfe9f0;color:var(--ink);font:15px/1.45 "Red Hat Text",system-ui,sans-serif}
+h1,.yr{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.05}
+.yr,.tot,#selpop{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:none}
+#c.drag{cursor:grabbing}
+.pan{position:fixed;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+#top{left:12px;top:12px;width:min(340px,calc(100% - 24px))}
+#top h1{font-size:22px;font-weight:700;padding-right:36px}
+.fold{position:absolute;right:8px;top:8px;min-height:28px;width:28px;padding:0}
+#bot .fold{position:static;order:-1}
+#top.min .keys,#top.min .tot,#top.min #sel{display:none}#top.min .yr{font-size:30px}#top.min{width:auto}
+#bot.min>:not(.fold):not(#play):not(#yrs){display:none}
+.hideui .pan,.hideui #top,.hideui #bot,.hideui #hq,.hideui #nord{display:none!important}
+#sel{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+#sel b{font:700 18px "Red Hat Display",sans-serif;color:var(--acc)}
+#selx{min-height:28px;padding:0 9px;margin-left:auto}
+.iso{font-size:13px;color:var(--mute);display:flex;gap:4px;align-items:center}
+.yr{font-size:48px;font-weight:700;color:var(--acc);margin:6px 0 2px}
+.tot{color:var(--mute);font-size:14px}
+#bot{left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+#bot label{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+input[type=range]{accent-color:var(--acc);height:28px}
+#yrs{flex:1 1 260px}
+#yrs input{width:100%}
+button{font:500 14px "Red Hat Text",sans-serif;min-height:36px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:flex;gap:4px}
+.keys{font-size:12px;color:var(--mute);margin-top:8px}
+kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#lbl{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.city{position:absolute;left:0;top:0;font:600 12px "Red Hat Text",sans-serif;color:#0e2233;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;transform:translate(-50%,-100%);will-change:transform}
+.city.big{font:700 14px "Red Hat Display",sans-serif}
+body.rs .city,body.rs .city.big{font:400 15px "Antonio",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#3a3540;text-shadow:0 0 3px #fbf3ef,0 0 3px #fbf3ef}
+body.rs .city.big{font-size:17px}
+#tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:13px;display:none;white-space:nowrap}
+#tip b{font-size:15px}
+#nord{position:fixed;right:12px;top:12px;width:48px;height:48px;padding:0;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+#dbgb{position:fixed;right:14px;top:104px;font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+#dbg{position:fixed;left:14px;right:14px;top:142px;max-height:calc(100vh - 160px);overflow:auto;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;z-index:20}
+#dbg pre{margin:0 0 8px;font-size:12px;user-select:text;white-space:pre-wrap;word-break:break-word}
+.hideui #dbgb,.hideui #dbg{display:none}
+#hq{position:fixed;right:14px;top:72px;font-size:12px;color:var(--mute);background:var(--panel);border-radius:6px;padding:3px 8px;border:1px solid var(--line)}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:#0e2233;z-index:9;
+  /* start view, see START_VIEWS.img: the camera's vertical field of view is fixed, so scaling to the window height and centring matches the render */
+  background:#dfe9f0 url(data:image/jpeg;base64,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) 0 0 / auto 100% no-repeat}
+#load div{width:min(360px,80vw);text-align:center;background:rgba(223,233,240,.88);padding:14px 22px 20px;border-radius:12px;box-shadow:0 4px 24px rgba(14,34,51,.18)}
+#lbar{display:block;height:8px;border-radius:4px;background:rgba(14,34,51,.12);overflow:hidden}
+#lfill{display:block;height:100%;background:#c8423c;transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+@media(max-width:600px){#top{padding:10px 12px}.yr{font-size:34px}.keys{display:none}}
+</style>
+<canvas id="c" tabindex="0" aria-label="3D map of world population"></canvas>
+<div id="lbl"></div>
+<div id="tip"></div>
+<div id="hq" hidden>Fast view</div>
+<button id="dbgb" title="Show camera parameters" hidden>Debug</button>
+<div id="dbg" hidden><pre id="dbgt"></pre><button id="dbgy" aria-pressed="false" title="Play test levels: each adds one part of the normal update">Test: off</button> <button id="dbgc">Copy</button> <button id="dbgx">Close</button></div>
+<button id="nord" title="North up (N)" aria-label="Rotate north up"><svg viewBox="-20 -20 40 40" width="34" height="34"><g id="nal"><path d="M0-15 6 2H-6Z" fill="#c8423c"/><path d="M0 15 6 2H-6Z" fill="#8aa0b0"/></g><text y="-6" x="0" font-size="0" fill="none">N</text></svg></button>
+
+<div class="pan" id="top">
+  <button class="fold" id="foldtop" aria-expanded="true" aria-label="Collapse panel">–</button>
+  <h1>World population in 3D</h1>
+  <div class="yr" id="yr">2015</div>
+  <div class="tot" id="tot"></div>
+  <div id="sel" hidden><b id="selname"></b> <span id="selpop"></span> <label class="iso"><input type="checkbox" id="iso"> Selected country only</label> <button id="selx" aria-label="Deselect country">×</button></div>
+  <div class="keys"><kbd>+</kbd><kbd>−</kbd> zoom · <kbd>←↑→↓</kbd> move · <kbd>Ctrl</kbd>+<kbd>←→</kbd> rotate · <kbd>Ctrl</kbd>+<kbd>↑↓</kbd> / <kbd>PgUp</kbd><kbd>PgDn</kbd> tilt · <kbd>Q</kbd><kbd>E</kbd> rotate · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move the view · <kbd>N</kbd> north up · <kbd>G</kbd> globe/flat · <kbd>H</kbd> hide panels<br>Mouse: drag moves, right-click/Shift-drag rotates, wheel zooms · click selects a country, <kbd>Ctrl</kbd>+click adds/removes one, <kbd>Esc</kbd> deselects</div>
+</div>
+
+<div class="pan" id="bot">
+  <button class="fold" id="foldbot" aria-expanded="true" aria-label="Collapse toolbar">–</button>
+  <button id="play" aria-pressed="false">▶ Play</button>
+  <label id="yrs">Year <input id="year" type="range" min="0" max="0" step="0.01" value="0"></label>
+  <button id="glob" aria-pressed="true" title="Switch between globe and flat map (G)">Globe</button>
+  <label>Height <input id="exag" type="range" min="0.05" max="6" step="0.05" value="0.5"></label>
+  <label title="Gaussian smoothing of the population, in 5 km cells (0 = raw cells)">Smoothing <input id="smooth" type="range" min="0" max="4" step="0.25" value="1.5"></label>
+  <button id="style" aria-pressed="false" title="Switch between the classic look and a look inspired by Terence Teo's rayshader maps">Rayshader style</button>
+  <span class="tot" id="src">GHSL GHS-POP R2023A, EC JRC (CC BY 4.0) · Natural Earth</span>
+</div>
+
+<div id="load"><div><h1 style="font-size:26px">World population in 3D</h1><p id="lmsg">Loading data …</p><span id="lbar"><span id="lfill"></span></span></div></div>
+
+<script>
+/* standalone build: `make standalone` puts all data files into <script id="embedded-data"> and fetch() reads them from there,
+   so the page works when opened straight from disk (file://) */
+(() => { const el = document.getElementById("embedded-data"); if (!el) return;
+  const files = JSON.parse(el.textContent), orig = window.fetch.bind(window);
+  window.fetch = (u, o) => { const k = String(u).replace(/^\.?\//, ""); return k in files ? Promise.resolve(new Response(files[k], { status: 200 })) : orig(u, o); }; })();
+</script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+{
+const $ = id => document.getElementById(id);
+const nf = new Intl.NumberFormat("en-GB");
+const msg = t => { const e = $("lmsg"); if (e) e.textContent = t; };
+/* Start view. Change START to "russia" for the old Russia start, or open the page with ?start=russia */
+const START_VIEWS = {
+  europe: { lon: 12.891, lat: 53.986, d: 5.338, az: 0, tilt: 0.9799, sx: 0, sy: -0.2666,
+    img: { win: [1371, 598], px: [1918, 825] } },   // load-screen picture: window size (CSS px) it was taken in, and its pixel size (cut at the top: bottom-aligned)
+  russia: { lon: 37.274, lat: 57.591, d: 3.982, az: -1.1932, tilt: 0.9799, select: "RUS" },
+};
+const START = new URLSearchParams(location.search).get("start") || "europe";
+{ const v = START_VIEWS[START], el = document.getElementById("load");   // place the load-screen picture exactly where the render will be
+  const fit = () => { if (!el.isConnected) return removeEventListener("resize", fit);
+    if (!v || !v.img) { el.style.backgroundImage = "none"; return; }
+    const [W0, H0] = v.img.win, d = v.img.px[0] / W0, W = innerWidth, H = innerHeight, k = H / H0;   // vertical field of view is fixed: scale by height
+    const L = W / 2 + (v.sx || 0) * W - k * (W0 / 2 + (v.sx || 0) * W0);  // the sideways shift is a fraction of the window width
+    const ih = v.img.px[1] / d * k;   // the picture is cut at the top: align its bottom with the window's
+    el.style.backgroundSize = `${v.img.px[0] / d * k}px ${ih}px`; el.style.backgroundPosition = `${L}px ${H - ih}px`; };
+  fit(); addEventListener("resize", fit); }
+/* start-up progress: each phase gets a share of the bar equal to its expected duration. Durations are measured on every
+   start and remembered (localStorage), so the bar follows this computer; the first start uses the defaults below. */
+const PHASES = [["download", "Loading data"], ["unpack", "Unpacking"], ["build", "Building the map"], ["coast", "Loading coastlines"],
+  ["borders", "Loading borders"]];          // the bar ends when the map appears; the first sharp view comes later, in the background
+const PDEF = { download: 3000, unpack: 900, build: 1800, coast: 1200, borders: 300 };
+let pExp = { ...PDEF }; try { const v = JSON.parse(localStorage.getItem("spikemap-startup") || "null"); if (v) for (const k in PDEF) if (v[k] > 0) pExp[k] = Math.min(v[k], 3 * PDEF[k]); } catch (e) {}   // capped: one bad run must not ruin the bar
+let hiddenLoad = document.visibilityState !== "visible";   // a background tab pauses frames and timers: such a start is not learnt
+addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") hiddenLoad = true; });
+const startup = { t0: performance.now(), ms: {}, sub: {}, ver: 43 };
+let subT = 0; const sub = k => { const n = performance.now(); if (k) startup.sub[k] = Math.round(n - subT); subT = n; };   // finer timing inside a phase
+let pCur = null, pStart = 0;
+const pTotal = () => PHASES.reduce((t, [k]) => t + pExp[k], 0);
+const nextFrame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; setTimeout(r, 0); } }; requestAnimationFrame(go); setTimeout(go, 60); });   // let the browser paint; the timeout keeps loading going in a background tab
+const pAt = (k, f) => { let done = 0; for (const [q] of PHASES) { if (q === k) break; done += pExp[q]; } return (done + pExp[k] * Math.max(0, Math.min(1, f))) / pTotal(); };
+function bar(to, ms) {                               // move the bar to 'to' over 'ms' milliseconds (compositor animation)
+  const el = $("lfill"); if (!el) return;
+  el.style.transition = ms ? `transform ${ms}ms linear` : "none"; el.style.transform = `scaleX(${to})`;
+}
+function setProgress(f) { if (pCur) bar(pAt(pCur, f), 120); }   // known progress (bytes downloaded)
+function phase(k) {
+  const now = performance.now(); if (pCur) startup.ms[pCur] = Math.round(now - pStart);
+  pCur = k; pStart = now; if (!k) { bar(1, 150); return; }
+  msg(PHASES.find(p => p[0] === k)[1] + " …");
+  const el = $("lfill"); if (el) { bar(pAt(k, 0), 0); void el.offsetWidth; }   // jump to the phase start, then glide
+  if (k !== "download") bar(pAt(k, .97), pExp[k]);   // glide over the expected duration, even while the main thread is busy
+}
+function endBar() {                                   // loading is done: learn the phase times for the next start
+  phase(null); startup.exp = { ...pExp };               // what the bar guessed this time
+  const nx = {}; for (const k in PDEF) { const m = Math.min(startup.ms[k] || 0, 3 * pExp[k]); nx[k] = m > 0 ? Math.round(pExp[k] + .7 * (m - pExp[k])) : pExp[k]; }   // next guess: mostly this run, outliers capped
+  if (!hiddenLoad) try { localStorage.setItem("spikemap-startup", JSON.stringify(nx)); } catch (e) {}
+}
+
+async function fetchText(url) {                     // fetch with the bar following the bytes (80 % of the phase), when the size is known
+  const r = await fetch(url); if (!r.ok) return null;
+  const len = +r.headers.get("content-length") || 0;
+  if (!len || !r.body) return await r.text();           // size unknown (e.g. compressed): the bar keeps gliding on its guess
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; setProgress(.8 * Math.min(1, n / len)); }
+  const txt = new TextDecoder().decode(parts.length === 1 ? parts[0] : new Uint8Array(await new Blob(parts).arrayBuffer()));
+  if (pCur) bar(pAt(pCur, .97), 400);                  // the rest is processing
+  return txt;
+}
+
+/* ---------- Data loading: data/data.json + base64 files (raw deflate) ---------- */
+async function loadData(dir) {
+  const r = await fetch(dir + "data.json");
+  if (!r.ok) throw new Error("Could not load " + dir + "data.json (" + r.status + ")");
+  const idxf = await r.json(), total = Object.values(idxf).reduce((s, f) => s + f.bytes, 0);
+  let got = 0; const raw = {};
+  const show = () => { setProgress(got / total); msg(`Loading data … ${(got / 1e6).toFixed(1)} / ${(total / 1e6).toFixed(1)} MB`); };
+  await Promise.all(Object.entries(idxf).map(async ([name, f]) => {
+    const res = await fetch(dir + f.fil);
+    if (!res.ok) throw new Error("Could not load " + f.fil);
+    const rd = res.body.getReader(), parts = []; let n = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; got += value.length; show(); }
+    const txt = new TextDecoder().decode(parts.length === 1 ? parts[0] : new Uint8Array(await new Blob(parts).arrayBuffer()));
+    const b64 = atob(txt.trim()), bin = new Uint8Array(b64.length);   // plain loop: Uint8Array.from(string, fn) builds a list of every char first
+    for (let i = 0; i < b64.length; i++) bin[i] = b64.charCodeAt(i);
+    raw[name] = { bin, deflate: f.deflate };
+  }));
+  const get = async name => {
+    const f = raw[name]; if (!f) return null;
+    delete raw[name];                                // each file is read once: free its compressed bytes
+    if (!f.deflate) return f.bin;
+    const st = new Blob([f.bin]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(st).arrayBuffer());
+  };
+  return { get, has: n => n in idxf };
+}
+
+/* ---------- Mollweide (ESRI:54009) ---------- */
+const R = 6378137, S2 = Math.SQRT2;
+function moll(lon, lat) {
+  const phi = lat * Math.PI / 180, lam = lon * Math.PI / 180; let t = phi;
+  for (let i = 0; i < 30; i++) { const f = 2 * t + Math.sin(2 * t) - Math.PI * Math.sin(phi), d = 2 + 2 * Math.cos(2 * t); if (Math.abs(d) < 1e-12) break; t -= f / d; if (Math.abs(f) < 1e-10) break; }
+  return [2 * S2 / Math.PI * R * lam * Math.cos(t), S2 * R * Math.sin(t)];
+}
+function imoll(x, y) {
+  const t = Math.asin(Math.max(-1, Math.min(1, y / (S2 * R))));
+  const lat = Math.asin((2 * t + Math.sin(2 * t)) / Math.PI), lon = Math.PI * x / (2 * S2 * R * Math.cos(t));
+  return [lon * 180 / Math.PI, lat * 180 / Math.PI];
+}
+
+/* ---------- Data ---------- */
+let meta, W, H, X0, Y0, CELL, idx, years, L, MAXPOP, cities = [], ctry = null, ctryNames = [], sel = 0;
+const qRaw = {}, fullCache = new Map(), coarseCache = {};
+const CF = 4;                                   // coarse factor
+let Wc, Hc, FF = 1, Wf, Hf;                      // FF: downscaling of the full texture if the GPU is small
+
+function bitsToIndex(bits, n) {
+  const out = new Uint32Array(n); let k = 0;
+  for (let b = 0; b < bits.length; b++) { let v = bits[b]; if (!v) continue; for (let j = 0; j < 8; j++) if (v & (128 >> j)) out[k++] = b * 8 + j; }
+  return out;
+}
+function full(y) {                               // uint8 q per cell, whole grid
+  if (fullCache.has(y)) { const v = fullCache.get(y); fullCache.delete(y); fullCache.set(y, v); return v; }
+  const q = qRaw[y], g = gridBuf();
+  for (let k = 0; k < idx.length; k++) g[idx[k]] = q[k];
+  cachePut(y, g); return g;
+}
+/* grid buffers are reused, never freed: a new 26 MB array per year made the browser stop for a garbage collection
+   (frames of 300-600 ms). Every year writes exactly the same cells (the mask), so a reused buffer needs no clearing. */
+const spareGrids = [];
+const gridBuf = () => spareGrids.pop() || new Uint8Array(W * H);
+function cachePut(y, g) {                          // 3 (LRU): years a, b and the next one
+  fullCache.set(y, g);
+  const keep = new Set([y, years[curA], years[curB]]);
+  while (fullCache.size > 3) { const k = [...fullCache.keys()].find(k => !keep.has(k)); if (k === undefined) break; spareGrids.push(fullCache.get(k)); fullCache.delete(k); }
+}
+function pool(g, w, h, f, o, ya = 0, yb = h) {   // max-pool (rows ya..yb into o, for chunked work)
+  const W2 = Math.ceil(w / f), H2 = Math.ceil(h / f); o = o || new Uint8Array(W2 * H2);
+  for (let y = ya; y < yb; y++) { const r = (y / f | 0) * W2, s = y * w; for (let x = 0; x < w; x++) { const v = g[s + x]; if (v) { const i = r + (x / f | 0); if (v > o[i]) o[i] = v; } } }
+  return o;
+}
+const coarse = y => coarseCache[y] || (coarseCache[y] = pool(full(y), W, H, CF));
+const midCache = new Map();
+const mid = y => { let v = midCache.get(y); if (v) midCache.delete(y); else v = pool(full(y), W, H, 2);   // LRU, 3 like fullCache
+  midCache.set(y, v); if (midCache.size > 3) midCache.delete(midCache.keys().next().value); return v; };
+const fullTex = y => FF === 1 ? full(y) : pool(full(y), W, H, FF);
+/* prefetch: build the next year's CPU grid (used for labels, hover and picking) a slice at a time in the frame loop */
+function* prep(y) {
+  if (fullCache.has(y)) return;
+  const q = qRaw[y], g = gridBuf(), CH = 200000;
+  for (let k = 0; k < idx.length; k += CH) { const e = Math.min(idx.length, k + CH); for (let j = k; j < e; j++) g[idx[j]] = q[j]; yield; }
+  cachePut(y, g);
+}
+let prepJob = null, prepYear = -1;
+function prefetch(k) {                              // start preparing year index k (if not already done)
+  if (k < 0 || k >= years.length) return; const y = years[k];
+  if (prepYear === y || fullCache.has(y)) return;
+  prepYear = y; prepJob = prep(y);
+}
+let rankJob = null;
+function runPrep(budget) {                          // background jobs (prefetch first: the next switch needs it; then city ranking) for at most 'budget' ms
+  const t0 = performance.now();
+  while ((rankJob || prepJob) && performance.now() - t0 < budget) {
+    if (prepJob) { if (prepJob.next().done) { prepJob = null; prepYear = -1; } }
+    else if (rankJob.next().done) rankJob = null;
+  }
+  return performance.now() - t0;
+}
+
+/* GPU grids: every year's populated cells are uploaded once as a point cloud (cell x, y + one byte per year).
+   A year switch draws that year's points into the slot's render targets: full resolution, and max-pooled
+   (MAX blending) into the 2x and 4x grids. No grid is built on the CPU or uploaded while playing. */
+let ptsGeo = {}, ptsObj = null;
+const ptsScene = new THREE.Scene();
+const ptsMat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false,
+  blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+  uniforms: { uT: { value: [1, 1] }, uF: { value: 1 } },
+  vertexShader: `in float q; uniform vec2 uT; uniform float uF; out float vQ;
+    void main(){ vec2 g = floor(position.xy / uF); gl_Position = vec4((g + .5) / uT * 2. - 1., 0., 1.); gl_PointSize = 1.; vQ = q; }`,
+  fragmentShader: `precision highp float; in float vQ; out vec4 o; void main(){ o = vec4(vQ, 0., 0., 1.); }` });
+function initPoints() {
+  const xy = new Uint16Array(idx.length * 2);
+  for (let k = 0; k < idx.length; k++) { const i = idx[k], y = (i / W) | 0; xy[2 * k] = i - y * W; xy[2 * k + 1] = y; }
+  const pos = new THREE.BufferAttribute(xy, 2);
+  for (const y of years) { const g = new THREE.BufferGeometry(); g.setAttribute("position", pos); g.setAttribute("q", new THREE.BufferAttribute(qRaw[y], 1, true)); g.boundingSphere = new THREE.Sphere(); ptsGeo[y] = g; }   // 2D positions: no bounding sphere to compute
+  ptsObj = new THREE.Points(ptsGeo[years[0]], ptsMat); ptsObj.frustumCulled = false; ptsScene.add(ptsObj);
+}
+const mkGridRT = (w, h) => new THREE.WebGLRenderTarget(w, h, { format: THREE.RedFormat, type: THREE.UnsignedByteType,
+  minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, generateMipmaps: false });
+function mkSlot(W2, H2) {
+  const rt = { full: mkGridRT(Wf, Hf), coarse: mkGridRT(Wc, Hc), mid: FF === 1 ? mkGridRT(W2, H2) : null };
+  return { rt, full: rt.full.texture, coarse: rt.coarse.texture, mid: rt.mid ? rt.mid.texture : null };
+}
+const ccol = new THREE.Color();
+function drawYear(tex, y) {
+  renderer.getClearColor(ccol); const ca = renderer.getClearAlpha(); renderer.setClearColor(0x000000, 0);
+  ptsObj.geometry = ptsGeo[y]; ptsGeo[y].setDrawRange(0, Infinity); const u = ptsMat.uniforms;
+  for (const [rt, f] of [[tex.rt.full, FF], [tex.rt.mid, 2], [tex.rt.coarse, CF]]) if (rt) {
+    u.uT.value = [rt.width, rt.height]; u.uF.value = f; renderer.setRenderTarget(rt); renderer.render(ptsScene, blurCam);
+  }
+  renderer.setRenderTarget(null); renderer.setClearColor(ccol, ca);
+}
+
+/* ---------- Three.js ---------- */
+const canvas = $("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setClearColor(0xdfe9f0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 1000); camera.up.set(0, 0, 1);
+
+const mkTex = (data, w, h, linear) => {
+  const t = new THREE.DataTexture(data, w, h, THREE.RedFormat, THREE.UnsignedByteType);
+  t.unpackAlignment = 1; t.minFilter = t.magFilter = linear ? THREE.LinearFilter : THREE.NearestFilter;
+  t.needsUpdate = true; return t;
+};
+
+const U = {                                       // shared uniforms
+  uMix: { value: 0 }, uExag: { value: 0.5 }, uL: { value: 1 }, uMax: { value: 1 },
+  uLand: { value: null }, uWorld: { value: new THREE.Vector4() },
+  uSun: { value: new THREE.Vector3(-0.5, 0.6, 0.62).normalize() }, uPatch: { value: new THREE.Vector4(1, 1, 0, 0) },
+  uGlobe: { value: 1 }, uGM: { value: new THREE.Matrix4() }, uIso: { value: 0 }, uSMax: { value: 1 }, uCtry: { value: null }, uLandHi: { value: null }, uHiRect: { value: new THREE.Vector4() }, uHiOn: { value: 0 }, uCW: { value: new THREE.Vector4(0, 0, 1, 1) }, uSel: { value: 0 }, uSelT: { value: null }, uShadow: { value: 0 }, uShadowN: { value: 28 }, uStyle: { value: 0 },
+};
+const VS = /*glsl*/`
+uniform sampler2D tA, tB, uLand; uniform float uMix, uExag, uL, uMax, uCell;
+uniform ivec2 uStart, uSize; uniform int uStep; uniform vec2 uSeg, uOrig; uniform vec4 uWorld;
+uniform sampler2D uCtry, uSelT; uniform vec4 uCW; uniform float uSel, uIso;
+bool isS(float id){ return texelFetch(uSelT, ivec2(clamp(int(id + .5), 0, 255), 0), 0).r > .5; }   // is this country selected?
+uniform vec3 uSun; uniform float uShadow; uniform int uShadowN; uniform float uStyle;
+uniform sampler2D rA, rB, uLandHi; uniform vec4 uHiRect; uniform float uHiOn, uSm;
+out vec3 vN; out float vS; out vec2 vW; out vec2 vLL; out float vSh; out float vAO; out float vH;
+uniform float uGlobe; uniform mat4 uGM;            // uGlobe between 0 and 1: flat <-> globe animation; uGM moves the globe into the flat map's frame
+const float RS = 6.378137, PI = 3.14159265, S2 = 1.41421356;
+vec3 lonlat(vec2 w){ float a = S2*RS, th = asin(clamp(w.y/a,-1.,1.)), lon = PI*w.x/(2.*a*max(cos(th),1e-6));
+  // the data stop 20 km short of the poles (|y| 9000 of 9020 km): the last 40 km of rows are stretched to close over the pole (same for every mesh)
+  float ay = abs(w.y), y2 = ay <= 8.95 ? ay : min(a, 8.95 + (ay - 8.95)*(a - 8.95)/.04), t2 = asin(clamp(sign(w.y)*y2/a, -1., 1.));
+  float lat = asin(clamp((2.*t2+sin(2.*t2))/PI,-1.,1.)); return vec3(lon, lat, abs(lon) <= PI+1e-4 ? 1. : 0.); }
+float qv(ivec2 t){ t = clamp(t, ivec2(0), uSize - 1); return mix(texelFetch(tA,t,0).r, texelFetch(tB,t,0).r, uMix); }
+float shp(float v){ return (exp(v*uL)-1.)/uMax; }   // linear height
+float ht(ivec2 t, out float s){ s = shp(qv(t)); return s*uExag; }
+vec2 inE(vec2 w){                                  // globe: look-ups stay inside the map: the raster edge is no-data (45 km wide, ~70 km near the
+  if (uGlobe < .5) return w; float a = S2*RS, ay = abs(w.y);   // south pole, and the last 40 km of rows): clamp x 45 or 100 km in, y to the row 40 km in
+  float m = ay < 8.6 ? .045 : .1, yc = sign(w.y)*min(ay, 8.96), th = asin(clamp(yc/a, -1., 1.)), xm = max(2.*a*cos(th) - m, 0.);
+  return vec2(clamp(w.x, -xm, xm), yc); }
+float landAt(vec2 p){ p = inE(p); vec2 luv = (p - uWorld.xy)/(uWorld.zw - uWorld.xy); luv.y = 1.-luv.y; if (luv.x < 0. || luv.x > 1. || luv.y < 0. || luv.y > 1.) return 0.; return smoothstep(.25, .6, textureLod(uLand, luv, 0.).r); }
+float hW(vec2 p){                                   // terrain height at a world point (bilinear), same rules as the mesh
+  vec2 g = vec2((p.x - uOrig.x)/uCell, (uOrig.y - p.y)/uCell) - .5; ivec2 t = ivec2(floor(g)); vec2 f = g - floor(g);
+  float v = mix(mix(qv(t), qv(t + ivec2(1, 0)), f.x), mix(qv(t + ivec2(0, 1)), qv(t + ivec2(1, 1)), f.x), f.y);
+  float h = shp(v)*uExag * landAt(p);
+  if (uSel > 0.) { vec2 cuv = (p - uCW.xy)/(uCW.zw - uCW.xy); cuv.y = 1.-cuv.y; if (!isS(textureLod(uCtry, cuv, 0.).r*255.)) h = 0.; }
+  return h;
+}
+vec2 mollF(float lon, float lat){                   // forward Mollweide (inverse of lonlat)
+  float th = lat;
+  for (int i = 0; i < 6; i++) { float f = 2.*th + sin(2.*th) - PI*sin(lat); th -= f/(2. + 2.*cos(2.*th) + 1e-4); }
+  return vec2(2.*S2/PI*RS*lon*cos(th), S2*RS*sin(th));
+}
+float shadowAt(vec2 w0, float h0, vec3 L){          // march the height field towards the sun; 1 = lit, 0 = shadow
+  vec3 sl; mat2 J = mat2(1.);
+  if (uGlobe > .5) {
+    if (L.z < .5) return 1.;
+    float cl = cos(L.y), sn = sin(L.y), co = cos(L.x), so = sin(L.x);
+    vec3 up = vec3(cl*co, cl*so, sn), ea = vec3(-so, co, 0.), no = vec3(-sn*co, -sn*so, cl);
+    sl = vec3(dot(uSun, ea), dot(uSun, no), dot(uSun, up));
+    float d = .01; vec2 m0 = mollF(L.x, L.y);
+    J = mat2((mollF(L.x + d/(RS*max(cl, .05)), L.y) - m0)/d, (mollF(L.x, clamp(L.y + d/RS, -1.55, 1.55)) - m0)/d);
+  } else sl = uSun;
+  float hl = length(sl.xy);
+  if (sl.z < .03 || hl < 1e-4) return 1.;
+  vec2 dir = J * (sl.xy/hl); float tanE = sl.z/hl;
+  float maxT = min(uExag/tanE, .8), sh = 1.;                         // at most ~800 km of shadow
+  float jit = fract(sin(dot(w0, vec2(127.1, 311.7)))*43758.5453);   // per-vertex jitter: turns step gaps into soft noise
+  for (int i = 1; i <= 160; i++) {
+    if (i > uShadowN) break;
+    float f = (float(i) - jit)/float(uShadowN), t = maxT*pow(f, 1.6) + .5*uCell;
+    float rh = h0 + tanE*t + .0015, th = hW(w0 + dir*t);
+    sh = min(sh, clamp(.5 + 3.*(rh - th)/t, 0., 1.));
+    if (sh <= 0.) break;
+  }
+  return mix(1., sh, smoothstep(.2, .45, sl.z));                     // low sun (far from the view centre on the globe): no endless shadows
+}
+void main(){
+  ivec2 ij = ivec2(round(uv.x*uSeg.x), round((1.-uv.y)*uSeg.y));
+  ivec2 t = uStart + ij*uStep;
+  vec2 w = uOrig + (vec2(t)+.5)*vec2(uCell,-uCell);
+  bool pole = uGlobe > 0. && abs(w.y) > 8.8 && abs(w.y) < 8.99 && (t.y < uStep || t.y + uStep >= uSize.y);   // a coarse mesh whose last row stops short of the stretch: close it over the pole
+  float s, d; float h = ht(t, s);
+  float hl = ht(t-ivec2(uStep,0), d), hr = ht(t+ivec2(uStep,0), d), hu = ht(t-ivec2(0,uStep), d), hd = ht(t+ivec2(0,uStep), d);
+  if (uSel > 0.) {                                   // other countries: flattened
+    vec2 cuv = (w - uCW.xy)/(uCW.zw - uCW.xy); cuv.y = 1.-cuv.y;
+    float f = isS(texture(uCtry, cuv).r*255.) ? 1. : 0.;
+    h *= f; hl *= f; hr *= f; hu *= f; hd *= f;
+  }
+  {                                                  // smoothed population must not raise the sea
+    float lmk = landAt(w);
+    if (uSm > .5) {
+      ivec2 tc = clamp(t, ivec2(0), uSize - 1);
+      bool inhabited = max(texelFetch(rA, tc, 0).r, texelFetch(rB, tc, 0).r) > 0.;    // a cell with people keeps its spike (port cities)
+      if (inhabited) lmk = 1.;
+      else if (uHiOn > 0. && w.x > uHiRect.x && w.x < uHiRect.z && w.y > uHiRect.y && w.y < uHiRect.w)   // otherwise: the sharp coastline decides
+        lmk = smoothstep(.3, .7, textureLod(uLandHi, vec2((w.x-uHiRect.x)/(uHiRect.z-uHiRect.x), (uHiRect.w-w.y)/(uHiRect.w-uHiRect.y)), 0.).r);
+    }
+    h *= lmk; hl *= lmk; hr *= lmk; hu *= lmk; hd *= lmk;
+  }
+  float e = 2.*uCell*float(uStep);
+  vN = normalize(vec3((hl-hr)/e, (hd-hu)/e, 1.));
+  vS = s; vW = w; vH = h;
+  vec3 L = lonlat(w); L.x = clamp(L.x, -PI, PI); if (pole) L.y = sign(w.y)*PI*.5; vLL = degrees(L.xy);   // outside the ellipse: put the point on the 180° meridian
+  vSh = 1.; vAO = 1.;
+  if (uStyle > .5) {                                 // ambient occlusion: how much of the sky the neighbouring spikes hide
+    float occ = 0.;
+    for (int k = 0; k < 16; k++) {
+      float a = float(k)*2.3999632, r = k < 8 ? 1. : 3.;            // golden-angle directions, two rings
+      ivec2 o = ivec2(round(vec2(cos(a), sin(a))*r))*uStep;
+      float dd; float hn = ht(t + o, dd);
+      if (uSel > 0.) { vec2 nw = w + vec2(o)*vec2(uCell, -uCell); vec2 cuv = (nw - uCW.xy)/(uCW.zw - uCW.xy); cuv.y = 1.-cuv.y;
+        if (!isS(textureLod(uCtry, cuv, 0.).r*255.)) hn = 0.; }
+      float x = (hn - h)/(length(vec2(o))*uCell*30.);
+      occ += clamp(x/sqrt(1. + x*x), 0., 1.);
+    }
+    vAO = 1. - .75*occ/16.;
+  }
+  vec3 P = vec3(w, h);                                 // flat map
+  if (uGlobe > 0.) {                                   // globe: Mollweide -> lon/lat -> sphere
+    float cl = cos(L.y), sl = sin(L.y), co = cos(L.x), so = sin(L.x);
+    vec3 up = vec3(cl*co, cl*so, sl), ea = vec3(-so, co, 0.), no = vec3(-sl*co, -sl*so, cl);
+    vec3 nS = normalize(vN.x*ea + vN.y*no + vN.z*up), pS = up*(RS+h*L.z);
+    if (uGlobe < 1.) {                                 // animation: the globe moved onto the flat map's frame, then blended with the flat map
+      pS = (uGM*vec4(pS, 1.)).xyz; nS = mat3(uGM)*nS;
+      vec3 n = mix(vN, nS, uGlobe); vN = dot(n, n) > 1e-8 ? normalize(n) : nS;
+      P = mix(P, pS, uGlobe);
+    } else { vN = nS; P = pS; }
+  }
+  gl_Position = projectionMatrix * viewMatrix * vec4(P, 1.);
+  #ifndef COARSE
+  if (uShadow > .5) {                                // cast shadows, sharp view only, and only for vertices near the view
+    vec4 cp = gl_Position;
+    if (cp.w > 0. && abs(cp.x) < 1.3*cp.w && abs(cp.y) < 1.3*cp.w) vSh = shadowAt(w, h, L);
+  }
+  #endif
+}`;
+const FS = /*glsl*/`
+precision highp float; uniform vec3 uSun; uniform vec4 uPatch, uHiRect; uniform float uHiOn, uHoleOn; uniform vec4 uHole; uniform sampler2D uLand, uCtry, uLandHi, uSelT; uniform vec4 uWorld, uCW; uniform float uSel, uIso, uSMax;
+in vec3 vN; in float vS; in vec2 vW; in vec2 vLL; in float vSh; in float vAO; in float vH; uniform float uGlobe, uStyle; out vec4 o;
+float grid(vec2 p, float s){ vec2 g = abs(fract(p/s-.5)-.5)/fwidth(p/s); return 1.-min(min(g.x,g.y),1.); }
+vec3 ocean(vec2 p){ vec3 c = vec3(.86,.91,.95); c = mix(c, vec3(.70,.79,.87), grid(p,.25)*.45); return mix(c, vec3(.55,.66,.77), grid(p,1.)*.7); }
+vec3 oceanLL(vec2 ll){ vec3 c = vec3(.86,.91,.95); c = mix(c, vec3(.70,.79,.87), grid(ll,5.)*.45); return mix(c, vec3(.55,.66,.77), grid(ll,30.)*.7); }
+vec3 ramp(float s){                                  // green -> yellow -> orange -> red
+  const vec3 g=vec3(.30,.65,.53), gy=vec3(.60,.79,.36), y=vec3(.98,.85,.32), o=vec3(.96,.55,.24), r=vec3(.80,.22,.30);
+  s = clamp(s, 0., 1.);
+  return s<.02 ? g : s<.10 ? mix(g,gy,(s-.02)/.08) : s<.25 ? mix(gy,y,(s-.10)/.15) : s<.60 ? mix(y,o,(s-.25)/.35) : mix(o,r,(s-.60)/.40);   // exaggerated: yellow early
+}
+vec3 rampRS(float s){                                // rayshader-like: pale lavender -> lilac -> pink -> plum -> near black
+  s = clamp(s, 0., 1.);
+  const vec3 a=vec3(.95,.93,.96), b=vec3(.74,.72,.87), c=vec3(.58,.52,.78), d=vec3(.89,.42,.64), e=vec3(.55,.16,.38), f=vec3(.13,.04,.11);
+  return s<.08 ? mix(a,b,s/.08) : s<.25 ? mix(b,c,(s-.08)/.17) : s<.5 ? mix(c,d,(s-.25)/.25) : s<.75 ? mix(d,e,(s-.5)/.25) : mix(e,f,(s-.75)/.25);
+}
+float cid(vec2 uv){ return floor(texture(uCtry, uv).r*255.+.5); }
+bool isS(float id){ return texelFetch(uSelT, ivec2(clamp(int(id + .5), 0, 255), 0), 0).r > .5; }
+const float RS_ = 6.378137, S2_ = 1.41421356;
+vec2 inE(vec2 w){                                  // globe: look-ups stay inside the map: the raster edge is no-data (45 km wide, ~70 km near the
+  if (uGlobe < .5) return w; float a = S2_*RS_, ay = abs(w.y);   // south pole, and the last 40 km of rows): clamp x 45 or 100 km in, y to the row 40 km in
+  float m = ay < 8.6 ? .045 : .1, yc = sign(w.y)*min(ay, 8.96), th = asin(clamp(yc/a, -1., 1.)), xm = max(2.*a*cos(th) - m, 0.);
+  return vec2(clamp(w.x, -xm, xm), yc); }   // look-ups stay inside the map at the 180° seam
+void main(){
+  float ov = abs(vW.y) > 8.5 ? .03 : 0.;               // near the poles the meshes overlap 30 km at their joins: their chords differ there and left hairline cracks
+  #ifdef COARSE
+  if(vW.x>uPatch.x+ov && vW.x<uPatch.z-ov && vW.y>uPatch.y+ov && vW.y<uPatch.w-ov) discard;
+  #else
+  if(uHoleOn>0. && vW.x>uHole.x+ov && vW.x<uHole.z-ov && vW.y>uHole.y+ov && vW.y<uHole.w-ov) discard;   // the near area is drawn by the near mesh
+  #endif
+  if (uGlobe > 0. && uGlobe < 1.) { vec2 e = vW/vec2(2.*S2_*RS_, S2_*RS_); if (dot(e, e) > 1.) discard; }   // flat <-> globe animation: outside the map's ellipse only the (fading) ground plane
+  vec3 n = normalize(vN);
+  float lit = .62 + .45*max(dot(n,uSun),0.)*vSh;                     // ambient + sun, with cast shadow
+  if (uStyle > .5) lit = (.66 + .48*max(dot(n,uSun),0.)*vSh) * vAO;
+  vec2 wE = inE(vW);
+  vec2 luv = (wE - uWorld.xy)/(uWorld.zw - uWorld.xy); luv.y = 1.-luv.y;
+  float land = texture(uLand, luv).r;
+  if (luv.x < 0. || luv.x > 1. || luv.y < 0. || luv.y > 1.) land = 0.;   // past the data edge (flat map): sea, not the stretched edge row
+  if (uHiOn > 0. && wE.x > uHiRect.x && wE.x < uHiRect.z && wE.y > uHiRect.y && wE.y < uHiRect.w)
+    land = texture(uLandHi, vec2((wE.x-uHiRect.x)/(uHiRect.z-uHiRect.x), (uHiRect.w-wE.y)/(uHiRect.w-uHiRect.y))).r;
+  float fw = max(fwidth(land), 1e-3);
+  float up = smoothstep(.0003, .002, vH);                            // raised terrain is always land (port cities whose spike stands over coast pixels)
+  float lm = max(smoothstep(.5-fw, .5+fw, land), up);
+  float coast = (1. - smoothstep(0., 1.5*fw, abs(land-.5))) * (1. - up);   // thin coastline, only on the ground
+  vec3 oc = uStyle > .5 ? vec3(.985,.955,.94) * (.84 + .16*vSh) * mix(1., vAO, .6) : (uGlobe >= 1. ? oceanLL(vLL) : uGlobe <= 0. ? ocean(vW) : mix(ocean(vW), oceanLL(vLL), uGlobe)) * (.82 + .18*vSh);
+  vec3 col = uStyle > .5 ? rampRS(sqrt(clamp(vS/uSMax,0.,1.))) : ramp(pow(clamp(vS/uSMax,0.,1.), .45));   // gamma lifts the lower slopes
+  vec3 c = mix(oc, col * lit, lm);
+  c = mix(c, vec3(.18,.36,.42), coast*(uStyle > .5 ? .12 : .8));
+  vec2 cuv = (wE - uCW.xy)/(uCW.zw - uCW.xy); cuv.y = 1.-cuv.y;
+  if (uSel > 0.) {
+    bool me = isS(cid(cuv)) || up > .5;                              // raised terrain is always the selected country's
+    if (!me && uIso > .5) c = oc;                                        // selected country only: the rest is sea
+    else if (!me && lm > 0.) c = mix(c, (uStyle > .5 ? vec3(.93,.91,.91) : vec3(.70,.76,.68))*(.85+.15*lit), lm);   // muted, flat
+  }
+  o = vec4(c,1.);
+}`;
+function gridGeometry(sx, sy) {                    // like PlaneGeometry (same uv and triangle order) but built straight into typed arrays: much faster
+  const nx = sx + 1, n = nx * (sy + 1), uv = new Float32Array(n * 2), ix = new Uint32Array(sx * sy * 6);
+  for (let y = 0, k = 0; y <= sy; y++) { const v = 1 - y / sy; for (let x = 0; x <= sx; x++, k += 2) { uv[k] = x / sx; uv[k + 1] = v; } }
+  for (let y = 0, k = 0; y < sy; y++) for (let x = 0; x < sx; x++, k += 6) {
+    const a = x + nx * y, b = x + nx * (y + 1), c = b + 1, d = a + 1;
+    ix[k] = a; ix[k + 1] = b; ix[k + 2] = d; ix[k + 3] = b; ix[k + 4] = c; ix[k + 5] = d;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));   // unused by the shader, present for three.js
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(new THREE.BufferAttribute(ix, 1));
+  return g;
+}
+function mkMesh(segX, segY, coarseMode) {
+  const g = gridGeometry(segX, segY);
+  const u = { ...U, tA: { value: null }, tB: { value: null }, uStart: { value: new THREE.Vector2() }, uSize: { value: new THREE.Vector2() },
+    uStep: { value: 1 }, uHole: { value: new THREE.Vector4() }, uHoleOn: { value: 0 }, rA: { value: null }, rB: { value: null }, uSm: { value: 0 }, uSeg: { value: new THREE.Vector2(segX, segY) }, uOrig: { value: new THREE.Vector2() }, uCell: { value: 1 } };
+  const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, glslVersion: THREE.GLSL3, side: THREE.DoubleSide,   // triangles squeezed onto the 180° seam can flip: draw both sides
+    defines: coarseMode ? { COARSE: 1 } : {} });
+  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; return mesh;
+}
+const setI2 = (u, x, y) => { u.value = [x | 0, y | 0]; };
+
+let oceanMesh, coarseMesh, patchMesh, groundMesh, texA = {}, texB = {}, curA = -1, curB = -1;
+
+/* ---------- Camera ---------- */
+const cam = { x: 0, y: 1.5, d: 26, az: 0, tilt: 0.85 };
+const clampCam = () => {
+  cam.d = Math.min(60, Math.max(0.15, cam.d)); cam.tilt = Math.min(1.45, Math.max(-1.45, cam.tilt));   // past vertical: the camera tips over to the other side
+  if (!globe()) { cam.x = Math.min(19, Math.max(-19, cam.x)); cam.y = Math.min(9.5, Math.max(-9.5, cam.y)); }
+};
+const RS = 6.378137, globe = () => U.uGlobe.value > 0.5;
+function frame(X, Y) {                                 // local frame on the sphere at Mollweide point (X,Y)
+  const [lo, la] = imoll(X * 1e6, Y * 1e6), L = lo * Math.PI / 180, B = la * Math.PI / 180;
+  const cl = Math.cos(B), sl = Math.sin(B), co = Math.cos(L), so = Math.sin(L);
+  return { ok: Math.abs(lo) <= 180.01, up: new THREE.Vector3(cl * co, cl * so, sl), ea: new THREE.Vector3(-so, co, 0), no: new THREE.Vector3(-sl * co, -sl * so, cl) };
+}
+const midMorph = () => U.uGlobe.value > 0 && U.uGlobe.value < 1;   // flat <-> globe animation in progress (drawn in the flat map's frame)
+const toScene = (X, Y, h, out) => { if (!globe()) return out.set(X, Y, h); const f = frame(X, Y); return out.copy(f.up).multiplyScalar(RS + h); };
+const sunFlat = new THREE.Vector3(-0.2, -0.7, 0.62).normalize();   // sun in the south: shadows point north
+/* globe camera: point on the sphere (gP) + forward direction (gF) - same behaviour everywhere, poles included */
+const gP = new THREE.Vector3(1, 0, 0), gF = new THREE.Vector3(0, 0, 1), tmpV = new THREE.Vector3();
+function syncFromCam() {                              // cam.x/y/az -> gP/gF
+  const f = frame(cam.x, cam.y); gP.copy(f.up);
+  gF.copy(f.ea).multiplyScalar(-Math.sin(cam.az)).addScaledVector(f.no, Math.cos(cam.az)).normalize();
+}
+function syncToCam() {                                // gP/gF -> cam.x/y/az (for the patch, compass)
+  const lo = Math.atan2(gP.y, gP.x), la = Math.asin(Math.max(-1, Math.min(1, gP.z)));
+  const [x, y] = moll(lo * 180 / Math.PI, la * 180 / Math.PI); cam.x = x / 1e6; cam.y = y / 1e6;
+  const ea = tmpV.set(-Math.sin(lo), Math.cos(lo), 0), e = gF.dot(ea);
+  const no = new THREE.Vector3(-Math.sin(la) * Math.cos(lo), -Math.sin(la) * Math.sin(lo), Math.cos(la));
+  cam.az = Math.atan2(-e, gF.dot(no));
+}
+function panCam(fx, fy, sp, byKey) {                         // fx: right, fy: forward
+  if (!globe()) { const ca = Math.cos(cam.az), sa = Math.sin(cam.az); cam.x += (fx * ca - fy * sa) * sp; cam.y += (fx * sa + fy * ca) * sp; return; }
+  if (byKey && !lockAx && fx) {                              // from load: the pole straight "up" in the view, as far away as the north pole
+    const a = Math.max(-0.999, Math.min(0.999, gP.z)); lockAx = gP.clone().multiplyScalar(a).addScaledVector(gF, Math.sqrt(1 - a * a)).normalize();
+  }
+  if (byKey && lockAx && fx) {                              // after N: left/right turn the globe about a pole (the north pole, or the one Ctrl+arrow turned to)
+    const c = Math.max(0.5, new THREE.Vector3().crossVectors(lockAx, gP).length()), a = fx * sp / RS / c;
+    gP.applyAxisAngle(lockAx, a).normalize(); gF.applyAxisAngle(lockAx, a).normalize();
+    fx = 0;
+  }
+  const right = new THREE.Vector3().crossVectors(gF, gP);
+  gP.addScaledVector(right, fx * sp / RS).addScaledVector(gF, fy * sp / RS).normalize();
+  gF.addScaledVector(gP, -gF.dot(gP)).normalize();   // parallel transport of the forward direction
+  syncToCam();
+}
+function rotCam(da) {
+  if (lockAx && globe()) lockAx.applyAxisAngle(gP, da).normalize();   // the pole turns with the view
+  if (!globe()) { cam.az += da; return; }
+  const right = new THREE.Vector3().crossVectors(gF, gP);
+  gF.multiplyScalar(Math.cos(da)).addScaledVector(right, -Math.sin(da)).normalize();
+  syncToCam();
+}
+function placeCam() {
+  const st = Math.sin(cam.tilt), ct = Math.cos(cam.tilt);
+  if (globe() && !midMorph()) {
+    const P = gP.clone().multiplyScalar(RS), right = new THREE.Vector3().crossVectors(gF, gP);
+    camera.position.copy(P).addScaledVector(gF, -cam.d * st).addScaledVector(gP, cam.d * ct);
+    camera.near = Math.max(0.005, cam.d * 0.01); camera.far = cam.d * 4 + 40;
+    camera.up.copy(gF).multiplyScalar(ct).addScaledVector(gP, st);
+    camera.lookAt(P); applyShift(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    { const up = gP, no = new THREE.Vector3(0, 0, 1).addScaledVector(up, -up.z);   // local north at the view centre
+      if (no.lengthSq() < 1e-6) no.copy(gF); no.normalize(); const ea = new THREE.Vector3().crossVectors(no, up);
+      U.uSun.value.copy(up).multiplyScalar(0.62).addScaledVector(no, -0.7).addScaledVector(ea, -0.2).normalize(); }   // sun in the south
+    return;
+  }
+  U.uSun.value.copy(sunFlat);
+  if (midMorph()) {                                   // flat <-> globe animation: uGM turns and moves the globe so its view point gP lands on (cam.x, cam.y, 0)
+    // and its forward gF on the flat forward - the flat camera below then sees it exactly as the globe camera does; the shaders blend
+    const P = gP.clone(), F = gF.clone().addScaledVector(gP, -gF.dot(gP)).normalize(), Rg = new THREE.Vector3().crossVectors(F, P);
+    const Ff = new THREE.Vector3(-Math.sin(cam.az), Math.cos(cam.az), 0), Rf = new THREE.Vector3(Math.cos(cam.az), Math.sin(cam.az), 0);
+    const R = new THREE.Matrix4().makeBasis(Rf, Ff, new THREE.Vector3(0, 0, 1)).multiply(new THREE.Matrix4().makeBasis(Rg, F, P).transpose());
+    U.uGM.value.makeTranslation(cam.x, cam.y, 0).multiply(R).multiply(new THREE.Matrix4().makeTranslation(-P.x * RS, -P.y * RS, -P.z * RS));
+    const no = new THREE.Vector3(0, 0, 1).addScaledVector(P, -P.z); if (no.lengthSq() < 1e-6) no.copy(F); no.normalize(); const ea = new THREE.Vector3().crossVectors(no, P);
+    const sg = P.multiplyScalar(0.62).addScaledVector(no, -0.7).addScaledVector(ea, -0.2).normalize().transformDirection(R);   // the globe's sun, turned the same way
+    U.uSun.value.lerp(sg, U.uGlobe.value).normalize();
+  }
+  camera.position.set(cam.x + cam.d * st * Math.sin(cam.az), cam.y - cam.d * st * Math.cos(cam.az), cam.d * ct);
+  camera.near = cam.d * 0.01; camera.far = cam.d * 30 + 50;
+  camera.up.set(-Math.sin(cam.az) * Math.cos(cam.tilt), Math.cos(cam.az) * Math.cos(cam.tilt), Math.sin(cam.tilt));
+  camera.lookAt(cam.x, cam.y, 0); applyShift(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+}
+const shift = { x: 0, y: 0 };                         // screen offset of the picture, in fractions of the window
+function applyShift() {
+  if (shift.x || shift.y) camera.setViewOffset(innerWidth, innerHeight, -shift.x * innerWidth, -shift.y * innerHeight, innerWidth, innerHeight);
+  else camera.clearViewOffset();
+}
+function resize() {
+  camera.aspect = innerWidth / innerHeight; sizeKey = ""; dirty = true; hqDone = false;
+}
+
+/* ---------- State ---------- */
+let firstHQ = null, dirty = true, lastMove = 0, hqDone = false, keys = new Set(), playing = false, yearPos = 0;
+
+/* texture slots: texA always holds an even year index, texB an odd one. Stepping one year on then fills and uploads
+   only the slot of the new year (the other already holds it); the shader's mix weight is flipped to match. */
+const slotK = [-1, -1]; let mixT = 0;
+function setYear(pos) {
+  yearPos = Math.max(0, Math.min(years.length - 1, pos));
+  const a = Math.floor(yearPos), b = Math.min(years.length - 1, a + 1);
+  const pmode = playing;                            // play: half-resolution play textures; otherwise full resolution
+  if (a !== curA || b !== curB || forceSwitch || (pmode && held && PS.some(P => P.k === b && P.ready))) {
+    forceSwitch = false;
+    const tm = {}; let tl = performance.now(); const lap = k => { const n = performance.now(); tm[k] = +((tm[k] || 0) + n - tl).toFixed(1); tl = n; };
+    tm.cpu_ready = [a, b].map(k => fullCache.has(years[k]));
+    if (pmode) { playSwitch(a, b, tm); curA = a; curB = b; lap("bind"); }
+    else { syncFull(a, b, tm); lap("full"); }
+    if (playing) rankJob = rankGen(); else { rankJob = null; rankCities(); lap("rank"); }
+    if (sel) { selMax(); lap("sel"); }
+    if (TL.on) TL.sw = tm;
+    if (playing) prefetch(b + 1);
+  }
+  const t = yearPos - a; mixT = t;
+  U.uMix.value = pmode ? (held ? 0 : t) : a === b ? a % 2 : b % 2 ? t : 1 - t;   // weight of tB (full grids: texB, slots by parity)
+  const yv = years[a] + t * (years[b] - years[a]), yl = String(Math.round(yv));
+  if ($("yr").textContent !== yl) { $("yr").textContent = yl; if (TL.on) TL.yrs.push([+yl, +(frameNow - TL.t0).toFixed(1)]); }
+  const tot = meta.totaler[years[a]] * (1 - t) + meta.totaler[years[b]] * t;
+  $("tot").textContent = `${(tot / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`;
+  if (document.activeElement !== $("year")) $("year").value = yearPos;   // never pull the slider back while it is being dragged
+  if (sel) showSel();
+  touch();
+}
+function uiYear(p) {                              // cheap: year number, slider, total (no data, no GPU)
+  const a = Math.floor(p), b = Math.min(years.length - 1, a + 1), t = p - a;
+  const yl = String(Math.round(years[a] + t * (years[b] - years[a])));
+  if ($("yr").textContent !== yl) { $("yr").textContent = yl; if (TL.on) TL.yrs.push([+yl, +(frameNow - TL.t0).toFixed(1)]); }
+  $("year").value = p;
+  const tot = meta.totaler[years[a]] * (1 - t) + meta.totaler[years[b]] * t;
+  $("tot").textContent = `${(tot / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`;
+}
+const touch = () => { dirty = true; hqDone = false; lastMove = performance.now(); };
+
+/* ---------- Height in JS (for hover and labels) ---------- */
+function shapeJS(v) { return Math.expm1(v * L) / U.uMax.value; }
+function qAt(gx, gy) {
+  if (gx < 0 || gy < 0 || gx >= W || gy >= H) return 0;
+  const i = gy * W + gx, A = full(years[curA]), B = full(years[curB]), t = mixT;
+  return (A[i] * (1 - t) + B[i] * t) / 255;
+}
+const popAt = (gx, gy) => { const v = qAt(gx, gy); return v > 0 ? Math.expm1(v * L) : 0; };
+/* smoothing: Gaussian blur of the population (sigma in 5 km cells); the GPU blurs the textures,
+   these CPU versions give the same heights for labels, picking and colour scaling */
+let SMOOTH = 1.5, KR = 0, KW = new Float64Array(1), SMAX = 1;
+function setKernel() {
+  KR = Math.ceil(3 * SMOOTH); KW = new Float64Array(2 * KR + 1); let t = 0;
+  for (let i = -KR; i <= KR; i++) { const w = SMOOTH ? Math.exp(-0.5 * i * i / (SMOOTH * SMOOTH)) : (i ? 0 : 1); KW[i + KR] = w; t += w; }
+  for (let i = 0; i < KW.length; i++) KW[i] /= t;
+}
+function blurPop(get, gx, gy) {                     // weighted mean population around a cell; get(i) -> q
+  let s = 0;
+  for (let dy = -KR; dy <= KR; dy++) {
+    const y = Math.min(H - 1, Math.max(0, gy + dy)), wy = KW[dy + KR], r = y * W;
+    for (let dx = -KR; dx <= KR; dx++) { const q = get(r + Math.min(W - 1, Math.max(0, gx + dx))); if (q) s += wy * KW[dx + KR] * lut[q]; }
+  }
+  return s;
+}
+function qH(gx, gy) {                               // height value (0..1, log-encoded) as drawn
+  if (!SMOOTH) return qAt(gx, gy);
+  if (gx < 0 || gy < 0 || gx >= W || gy >= H) return 0;
+  const A = full(years[curA]), B = full(years[curB]), t = mixT;
+  const p = blurPop(i => A[i], gx, gy) * (1 - t) + blurPop(i => B[i], gx, gy) * t;
+  return p > 0 ? Math.log1p(p) / L : 0;
+}
+function topCells(q, keep, n) {                     // indices k (into idx) of roughly the n largest q that pass keep(k)
+  const hist = new Uint32Array(256);
+  for (let k = 0; k < q.length; k++) if (q[k] && keep(k)) hist[q[k]]++;
+  let thr = 255, c = 0; while (thr > 1 && c + hist[thr] < n) c += hist[thr--];
+  const out = []; for (let k = 0; k < q.length; k++) if (q[k] >= thr && keep(k)) out.push(k);
+  return out;
+}
+function qOf(y) {                                   // q lookup by grid index, without building the full grid
+  const q = qRaw[y];
+  return i => { let lo = 0, hi = idx.length - 1; while (lo <= hi) { const m = (lo + hi) >> 1, v = idx[m]; if (v === i) return q[m]; if (v < i) lo = m + 1; else hi = m - 1; } return 0; };
+}
+function smoothMax() {                              // largest smoothed population over all years -> linear height scale
+  if (!SMOOTH) return MAXPOP; const t0 = performance.now();
+  let m = 1;
+  for (const y of [years[0], years[years.length - 1]]) {   // the densest year is almost always the last; the first guards the rest
+    const get = qOf(y); for (const k of topCells(qRaw[y], () => true, 150)) m = Math.max(m, blurPop(get, idx[k] % W, Math.floor(idx[k] / W))); }
+  startup.sub["smoothMax"] = Math.round(performance.now() - t0);
+  return m;
+}
+const toG = (X, Y) => [Math.floor((X * 1e6 - X0) / CELL), Math.floor((Y0 - Y * 1e6) / CELL)];
+const toW = (gx, gy) => [(X0 + (gx + 0.5) * CELL) / 1e6, (Y0 - (gy + 0.5) * CELL) / 1e6];
+
+/* ---------- Cities ---------- */
+let ranked = [];
+const lblBox = $("lbl"), pool2 = [];
+function* rankGen() {                              // sliced: while playing it runs in the background over a few frames
+  const r = []; let A, B, t;
+  for (let i = 0; i < cities.length; i++) { const c = cities[i];
+    if ((i & 255) === 0) { A = full(years[curA]); B = full(years[curB]); t = mixT; }   // once per slice: no LRU lookups per cell
+    let s = 0, best = [c.gx, c.gy, -1];
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const x = c.gx + dx, y = c.gy + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      const j = y * W + x, q = (A[j] * (1 - t) + B[j] * t) / 255;
+      if (q > 0) s += lut2(q); if (q > best[2]) best = [x, y, q];
+    }
+    r.push({ ...c, base: c, s, px: best[0], py: best[1] }); if ((i & 255) === 255) yield;
+  }
+  r.sort((a, b) => b.pop - a.pop || b.s - a.s);      // Natural Earth's city size decides, the grid only the position
+  // suburbs (Versailles, Quezon City ...) within ~30 km of a bigger city get no label
+  const kept = [];
+  for (let i = 0; i < r.length; i++) { const c = r[i]; if (!kept.some(k => Math.abs(k.gx - c.gx) <= 6 && Math.abs(k.gy - c.gy) <= 6)) kept.push(c); if (kept.length >= 800) break; if ((i & 255) === 255) yield; }
+  ranked = kept; touch();
+}
+const lut2 = q => Math.expm1(q * L);
+function rankCities() { rankJob = null; for (const _ of rankGen()); }
+/* label height: the city's (smoothed) population per year is computed once and kept, then mixed per frame.
+   Measured before: a CPU blur per label per frame cost 40-115 ms while playing. */
+function memoV(c, k) {
+  const b = c.base || c, m = b.memo || (b.memo = new Map()), key = k * 4e7 + c.py * W + c.px;
+  let v = m.get(key); if (v !== undefined) return v;
+  const G = full(years[k]); v = SMOOTH ? blurPop(i => G[i], c.px, c.py) : G[c.py * W + c.px];
+  m.set(key, v); return v;
+}
+function labelQ(c) {
+  const t = mixT, va = memoV(c, curA), vb = memoV(c, curB), v = va * (1 - t) + vb * t;
+  return SMOOTH ? (v > 0 ? Math.log1p(v) / L : 0) : v / 255;
+}
+const v3 = new THREE.Vector3();
+function drawLabels() { applyLabels(computeLabels()); }
+function applyLabels(L) {
+  for (let i = 0; i < L.length; i++) { const c = L[i];
+    let el = pool2[i];
+    if (!el) { el = document.createElement("div"); el.className = "city"; lblBox.appendChild(el); pool2.push(el); }
+    if (el.textContent !== c.navn) el.textContent = c.navn;
+    el.style.opacity = c.op; el.classList.toggle("big", c.big);
+    el.style.transform = `translate(${c.sx}px,${c.sy}px) translate(-50%,-100%)`; el.style.display = "";
+  }
+  for (let i = L.length; i < pool2.length; i++) pool2[i].style.display = "none";
+}
+function computeLabels() {
+  const out = [];
+  if (midMorph()) return out;                         // no city labels during the flat <-> globe animation
+  const want = Math.round(Math.min(400, Math.max(30, 30 * Math.pow(26 / cam.d, 1.2))));
+  const placed = []; const w = innerWidth, h = innerHeight;
+  for (let i = 0; i < ranked.length && placed.length < want; i++) {
+    const c = ranked[i], other = sel && !isSel(c.cid);
+    if (other && (i >= 15 || U.uIso.value)) continue;
+    const [X, Y] = toW(c.px, c.py), z = shapeJS(labelQ(c)) * U.uExag.value;
+    toScene(X, Y, z, v3);
+    if (globe()) { const nrm = v3.clone().normalize(); if (nrm.dot(camera.position.clone().sub(v3)) < 0) continue; }
+    v3.project(camera);
+    if (v3.z > 1 || v3.z < -1) continue;
+    const sx = (v3.x + 1) / 2 * w, sy = (1 - v3.y) / 2 * h - 4;
+    if (sx < 0 || sx > w || sy < 0 || sy > h) continue;
+    const big = i < 12, bw = c.navn.length * (big ? 8 : 6.5) + 4, bh = big ? 17 : 14;
+    const box = [sx - bw / 2, sy - bh, sx + bw / 2, sy];
+    if (placed.some(p => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1])) continue;
+    out.push({ navn: c.navn, sx, sy, big, op: other ? 0.35 : i < 40 ? 1 : 0.85 });
+    placed.push(box);
+  }
+  return out;
+}
+
+/* ---------- Patch (sharp view of the visible region) ---------- */
+const PSX = 2048, PSY = 1024;
+const ray = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3();
+function raySphere(o, d, r) {
+  const b = o.dot(d), c = o.dot(o) - r * r, D = b * b - c;
+  if (D < 0) return null; const q = Math.sqrt(D); return [-b - q, -b + q];
+}
+const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+function planeAt(cx, cy, out) {                     // flat map: the ground point under a screen pixel (null near/above the horizon)
+  placeCam(); ray.setFromCamera({ x: cx / innerWidth * 2 - 1, y: 1 - cy / innerHeight * 2 }, camera);
+  if (ray.ray.direction.z > -0.02) return null; return ray.ray.intersectPlane(ground, out);
+}
+function sphereAt(cx, cy) {                        // unit vector of the globe point under a screen pixel (null off the globe)
+  placeCam(); ray.setFromCamera({ x: cx / innerWidth * 2 - 1, y: 1 - cy / innerHeight * 2 }, camera);
+  const o = ray.ray.origin, d = ray.ray.direction, t = raySphere(o, d, RS);
+  return t && t[0] > 0 ? o.clone().addScaledVector(d, t[0]).normalize() : null;
+}
+function groundAt(nx, ny, cap) {
+  ray.setFromCamera({ x: nx, y: ny }, camera);
+  if (globe() && !midMorph()) {
+    const o = ray.ray.origin, d = ray.ray.direction, t = raySphere(o, d, RS);
+    if (t && t[0] < 0) return null;
+    // misses the sphere: use the point closest to it (≈ the horizon in that direction) instead of the whole globe
+    const Q = t ? o.clone().addScaledVector(d, t[0]).normalize() : o.clone().addScaledVector(d, Math.max(0, -o.dot(d))).normalize();
+    const [x, y] = moll(Math.atan2(Q.y, Q.x) * 180 / Math.PI, Math.asin(Q.z) * 180 / Math.PI); return [x / 1e6, y / 1e6];
+  }
+  if (ray.ray.intersectPlane(ground, hit) && hit.distanceTo(camera.position) < cap) return [hit.x, hit.y];
+  const dx = ray.ray.direction.x, dy = ray.ray.direction.y, l = Math.hypot(dx, dy) || 1;
+  return [cam.x + dx / l * cap * 0.5, cam.y + dy / l * cap * 0.5];
+}
+// levels: [{f: cells per texel, tA, tB, w, h}] from finest to coarsest
+function updatePatch(mesh, SX, SY, levels) {
+  const cap = cam.d * 4, pts = [];
+  for (const nx of [-1, -.5, 0, .5, 1]) for (const ny of [-1, -.5, 0, .5, 1]) pts.push(groundAt(nx, ny, cap));
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  if (pts.some(p => !p)) { x0 = X0 / 1e6; x1 = -x0; y1 = Y0 / 1e6; y0 = -y1; }   // horizon visible: whole globe
+  else for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  if (globe() && x1 - x0 > 18) { x0 = X0 / 1e6; x1 = -x0; }
+  const pad = 0.05 * Math.max(x1 - x0, y1 - y0); x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+  let lv = levels[levels.length - 1];
+  for (const l of levels) { const c = CELL * l.f; if ((x1 - x0) * 1e6 / c <= SX && (y1 - y0) * 1e6 / c <= SY) { lv = l; break; } }
+  const c = CELL * lv.f, cf = c / 1e6;
+  const gx0 = Math.max(0, Math.floor((x0 * 1e6 - X0) / c)), gx1 = Math.min(lv.w - 1, Math.ceil((x1 * 1e6 - X0) / c));
+  const gy0 = Math.max(0, Math.floor((Y0 - y1 * 1e6) / c)), gy1 = Math.min(lv.h - 1, Math.ceil((Y0 - y0 * 1e6) / c));
+  if (gx1 <= gx0 || gy1 <= gy0) { mesh.visible = false; U.uPatch.value.set(1, 1, 0, 0); return; }
+  const step = Math.max(1, Math.ceil(Math.max((gx1 - gx0) / SX, (gy1 - gy0) / SY)));
+  const u = mesh.material.uniforms;
+  u.tA.value = lv.tA; u.tB.value = lv.tB; setI2(u.uSize, lv.w, lv.h); u.uCell.value = cf;
+  setI2(u.uStart, gx0, gy0); u.uStep.value = step;
+  const ex = Math.min(lv.w - 1, gx0 + SX * step), ey = Math.min(lv.h - 1, gy0 + SY * step);
+  U.uPatch.value.set((X0 / 1e6) + (gx0 + 0.5) * cf, (Y0 / 1e6) - (ey + 0.5) * cf, (X0 / 1e6) + (ex + 0.5) * cf, (Y0 / 1e6) - (gy0 + 0.5) * cf);
+  mesh.visible = true;
+}
+let fastMesh, nearMesh, LV_SHARP, LV_FAST, LV_FAST_RAW;
+/* GPU smoothing: two-pass Gaussian blur of the year textures (in population space, stored log-encoded like the data) */
+let rtA = null, rtB = null, rtT = null;
+const blurScene = new THREE.Scene(), blurCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const blurMat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false,
+  uniforms: { src: { value: null }, dir: { value: [1, 0] }, size: { value: [1, 1] }, R: { value: 0 }, wts: { value: new Float32Array(25) }, lutT: { value: null }, uL: U.uL },
+  vertexShader: `void main(){ gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader: `precision highp float; uniform sampler2D src, lutT; uniform ivec2 dir, size; uniform int R; uniform float wts[25], uL; out vec4 o;
+    void main(){ ivec2 p = ivec2(gl_FragCoord.xy); float s = 0.;   // exactly 2R+1 taps, weights precomputed, population from a 256-entry table
+      for (int i = -R; i <= R; i++) {
+        int q = int(texelFetch(src, clamp(p + dir*i, ivec2(0), size - 1), 0).r*255. + .5);
+        s += wts[abs(i)]*texelFetch(lutT, ivec2(q, 0), 0).r; }
+      o = vec4(log(1. + s)/uL, 0., 0., 1.); }` });
+let lutTex = null;
+const blurMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blurMat); blurMesh.frustumCulled = false; blurScene.add(blurMesh);
+/* blur only where it can give a value: 64x64 tiles with people in them or in a neighbour tile (the population mask is the
+   same every year, so every other texel stays 0). Measured: the full-grid blur cost ~210 ms GPU per year. */
+const TILE = 64, NGROUP = 8; let tileAll = null, tileGroups = null, tileFrac = 1;
+function buildTiles() {
+  const tw = Math.ceil(Wf / TILE), th = Math.ceil(Hf / TILE), occ = new Uint8Array(tw * th);
+  for (let k = 0; k < idx.length; k++) { const i = idx[k], y = (i / W) | 0, x = i - y * W; occ[((y / FF / TILE) | 0) * tw + ((x / FF / TILE) | 0)] = 1; }
+  const act = new Uint8Array(tw * th);
+  for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) if (occ[y * tw + x])
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && yy < th && xx >= 0 && xx < tw) act[yy * tw + xx] = 1; }
+  const spans = [];                                  // runs of active tiles in a tile row -> one quad each
+  for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) if (act[y * tw + x]) { let e = x; while (e + 1 < tw && act[y * tw + e + 1]) e++; spans.push([x, y, e + 1]); x = e; }
+  const quads = sp => { const p = new Float32Array(sp.length * 18); let o = 0;
+    for (const [x0, y, x1] of sp) { const X0 = x0 * TILE / Wf * 2 - 1, X1 = Math.min(1, x1 * TILE / Wf * 2 - 1), Y0 = y * TILE / Hf * 2 - 1, Y1 = Math.min(1, (y + 1) * TILE / Hf * 2 - 1);
+      p.set([X0, Y0, 0, X1, Y0, 0, X1, Y1, 0, X0, Y0, 0, X1, Y1, 0, X0, Y1, 0], o); o += 18; }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.boundingSphere = new THREE.Sphere(); return g; };
+  tileAll = quads(spans); tileGroups = [];
+  const per = Math.ceil(spans.length / NGROUP); for (let i = 0; i < spans.length; i += per) tileGroups.push(quads(spans.slice(i, i + per)));
+  tileFrac = act.reduce((a, v) => a + v, 0) / act.length;
+}
+function blurPass(geo, src, dst, dir, w, h, sig) {  // one blur pass over 'geo' (tile quads) without clearing the target
+  setBlurU(src.texture || src, dir, w, h, sig); blurMesh.geometry = geo;
+  const ac = renderer.autoClear; renderer.autoClear = false;
+  renderer.setRenderTarget(dst); renderer.render(blurScene, blurCam); renderer.setRenderTarget(null); renderer.autoClear = ac;
+}
+const mkRT = () => new THREE.WebGLRenderTarget(Wf, Hf, { format: THREE.RedFormat, type: THREE.UnsignedByteType,
+  minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, generateMipmaps: false });
+function blurInto(src, dst) {
+  if (!tileAll) buildTiles();
+  const sg = Math.max(0.3, SMOOTH / FF); blurPass(tileAll, src, rtT, [1, 0], Wf, Hf, sg); blurPass(tileAll, rtT, dst, [0, 1], Wf, Hf, sg); return;
+  const u = blurMat.uniforms; u.size.value = [Wf | 0, Hf | 0];
+  if (!lutTex) { const a = new Float32Array(256); for (let q = 1; q < 256; q++) a[q] = Math.expm1(q / 255 * L);
+    lutTex = new THREE.DataTexture(a, 256, 1, THREE.RedFormat, THREE.FloatType); lutTex.needsUpdate = true; }
+  const sig = Math.max(0.3, SMOOTH / FF), R = Math.min(24, Math.ceil(3 * sig)), w = u.wts.value; let t = 0;
+  w.fill(0); for (let i = 0; i <= R; i++) { w[i] = Math.exp(-0.5 * i * i / (sig * sig)); t += i ? 2 * w[i] : w[i]; }
+  for (let i = 0; i <= R; i++) w[i] /= t;
+  u.R.value = R; u.lutT.value = lutTex;
+  u.src.value = src; u.dir.value = [1, 0]; renderer.setRenderTarget(rtT); renderer.render(blurScene, blurCam);
+  u.src.value = rtT.texture; u.dir.value = [0, 1]; renderer.setRenderTarget(dst); renderer.render(blurScene, blurCam);
+  renderer.setRenderTarget(null);
+}
+function reblur(slots = [0, 1]) { if (SMOOTH && rtA && curA >= 0) for (const s of slots) s ? blurInto(texB.full, rtB) : blurInto(texA.full, rtA); }
+function applySmooth() {                            // switch every mesh between raw and smoothed textures
+  for (const c of cities) c.memo = null;
+  const on = SMOOTH > 0;
+  if (on && !rtA) { rtA = mkRT(); rtB = mkRT(); rtT = mkRT(); }
+  bindFull();
+  setKernel(); SMAX = smoothMax(); U.uMax.value = SMAX;
+  reblur(); if (curA >= 0) rankCities(); selMax(); touch();
+  if (playing) forceSwitch = true;                  // re-prepare the play textures with the new smoothing
+  for (const P of PS) P.ready = false; playJob = null;
+}
+function bindFull() {                               // bind the full-resolution grids (raw or smoothed) to every mesh
+  const on = SMOOTH > 0;
+  const A = on ? rtA.texture : texA.full, B = on ? rtB.texture : texB.full;
+  LV_SHARP = [{ f: FF, tA: A, tB: B, w: Wf, h: Hf }];
+  LV_FAST = on ? LV_SHARP : LV_FAST_RAW;
+  const nu = nearMesh.material.uniforms; nu.tA.value = A; nu.tB.value = B;
+  for (const m of [coarseMesh, patchMesh, fastMesh, nearMesh]) { const u = m.material.uniforms; u.rA.value = texA.full; u.rB.value = texB.full; u.uSm.value = on ? 1 : 0; }
+  const cu = coarseMesh.material.uniforms;
+  if (on) { cu.tA.value = A; cu.tB.value = B; setI2(cu.uSize, Wf, Hf); cu.uStep.value = CF / FF; cu.uCell.value = CELL * FF / 1e6; }
+  else { cu.tA.value = texA.coarse; cu.tB.value = texB.coarse; setI2(cu.uSize, Wc, Hc); cu.uStep.value = 1; cu.uCell.value = CELL * CF / 1e6; }
+}
+/* ---------- Play textures ----------
+   While playing, three full-resolution slots: years a and b on screen, and the next year prepared a few GPU steps per
+   frame (the points in 4 parts, then the blur over the populated tiles in 2 x 8 groups), spread so it is done before the
+   switch. A year switch then only rebinds textures. The picture is the same as when not playing. */
+const PS = []; let playJob = null, forceSwitch = false, LVP = null, dtAvg = 16.7;
+function mkPlaySlots() {
+  if (PS.length) return;
+  for (let i = 0; i < 3; i++) PS.push({ k: -1, ready: false, raw: mkGridRT(Wf, Hf), tmp: mkGridRT(Wf, Hf), blur: mkGridRT(Wf, Hf) });
+}
+function setBlurU(src, dir, w, h, sig) {
+  const u = blurMat.uniforms; u.size.value = [w | 0, h | 0]; u.src.value = src; u.dir.value = dir;
+  if (!lutTex) { const a = new Float32Array(256); for (let q = 1; q < 256; q++) a[q] = Math.expm1(q / 255 * L);
+    lutTex = new THREE.DataTexture(a, 256, 1, THREE.RedFormat, THREE.FloatType); lutTex.needsUpdate = true; }
+  const R = Math.min(24, Math.ceil(3 * sig)), wt = u.wts.value; let t = 0;
+  wt.fill(0); for (let i = 0; i <= R; i++) { wt[i] = Math.exp(-0.5 * i * i / (sig * sig)); t += i ? 2 * wt[i] : wt[i]; }
+  for (let i = 0; i <= R; i++) wt[i] /= t;
+  u.R.value = R; u.lutT.value = lutTex;
+}
+const NPTS = 4;
+function* playPrep(P, k) {                         // one GPU step per yield
+  if (!tileGroups) buildTiles();
+  P.k = k; P.ready = false; const y = years[k], g = ptsGeo[y], N = idx.length, CH = Math.ceil(N / NPTS);
+  for (let c = 0; c < NPTS; c++) {
+    renderer.getClearColor(ccol); const ca = renderer.getClearAlpha(), ac = renderer.autoClear;
+    renderer.setClearColor(0x000000, 0); renderer.autoClear = c === 0;
+    g.setDrawRange(c * CH, CH); ptsObj.geometry = g; const u = ptsMat.uniforms; u.uT.value = [Wf, Hf]; u.uF.value = FF;
+    renderer.setRenderTarget(P.raw); renderer.render(ptsScene, blurCam); renderer.setRenderTarget(null);
+    g.setDrawRange(0, Infinity); renderer.autoClear = ac; renderer.setClearColor(ccol, ca);
+    yield;
+  }
+  if (SMOOTH > 0) {
+    const sig = Math.max(0.3, SMOOTH / FF);
+    for (const gg of tileGroups) { blurPass(gg, P.raw, P.tmp, [1, 0], Wf, Hf, sig); yield; }
+    for (const gg of tileGroups) { blurPass(gg, P.tmp, P.blur, [0, 1], Wf, Hf, sig); yield; }
+  }
+  P.ready = true;
+}
+const prepSteps = () => NPTS + (SMOOTH > 0 ? 2 * (tileGroups ? tileGroups.length : NGROUP) : 0);
+const playTex = P => (SMOOTH > 0 ? P.blur : P.raw).texture;
+function bindPlay(Pa, Pb) {
+  const A = playTex(Pa), B = playTex(Pb);
+  LVP = [{ f: FF, tA: A, tB: B, w: Wf, h: Hf }]; LV_FAST = LVP;
+  const nu = nearMesh.material.uniforms; nu.tA.value = A; nu.tB.value = B;
+  for (const m of [coarseMesh, patchMesh, fastMesh, nearMesh]) { const u = m.material.uniforms; u.rA.value = Pa.raw.texture; u.rB.value = Pb.raw.texture; }
+  const cu = coarseMesh.material.uniforms; cu.tA.value = A; cu.tB.value = B; setI2(cu.uSize, Wf, Hf); cu.uStep.value = CF / FF; cu.uCell.value = CELL * FF / 1e6;
+}
+let held = false;                                   // the map shows year a only, because year b isn't prepared yet
+function playSwitch(a, b, tm) {                    // bind slots for a and b if prepared; never a big GPU job here except at the start
+  mkPlaySlots(); const rdy = k => PS.find(P => P.k === k && P.ready);
+  tm.prepared = [a, b].map(k => !!rdy(k));
+  let Pa = rdy(a);
+  if (!Pa) {                                        // start of play (or a jump): build year a now
+    const P = PS.find(P => P.k !== b) || PS[0]; if (playJob && playJob.P === P) playJob = null;
+    gpuT("gpu_sync", tm, () => { for (const _ of playPrep(P, a)); }); Pa = P;
+  }
+  let Pb = rdy(b); held = !Pb; if (held) { Pb = Pa; tm.held = 1; }
+  bindPlay(Pa, Pb);
+  const n = held ? b : b + 1;                       // prepare what is missing, or the next year
+  if (playJob && playJob.k === n) return;           // already on its way
+  playJob = null;
+  if (n < years.length && !rdy(n)) {
+    const P = PS.find(P => P !== Pa && P !== Pb);
+    if (P) { playJob = playPrep(P, n); playJob.P = P; playJob.k = n; playJob.left = prepSteps(); }
+  }
+}
+function runPlayJob(fr, maxN = 4) {                // spread the remaining steps over the frames left before the next switch
+  const left = (curA + 1 - (playing ? yearPosClock : yearPos)) / PLAY_SPEED * 1000, frames = Math.max(1, Math.floor(left / dtAvg) - 1);
+  const n = Math.min(maxN, Math.max(1, Math.ceil(playJob.left / frames))); fr.psteps = n;
+  for (let i = 0; i < n && playJob; i++) { playJob.left--; if (playJob.next().done) playJob = null; }
+}
+function syncFull(a, b, tm) {                     // full-resolution grids for years a and b (when not playing)
+  const changed = [];
+  for (const k of new Set([a, b])) { const s = k % 2; if (slotK[s] !== k) { slotK[s] = k; changed.push(s); } }
+  for (const s of changed) gpuT("gpu_draw", tm, () => drawYear(s ? texB : texA, years[slotK[s]]));
+  curA = a; curB = b; gpuT("gpu_blur", tm, () => reblur(changed));
+  bindFull();
+}
+
+/* near mesh: full 5 km resolution, every cell, around the nearest ground (bottom of the screen).
+   The big patch drops resolution when tilting; this area never does. */
+const NSX = 1024, NSY = 1024, nearRect = new THREE.Vector4();
+function updateNear(outer) {
+  const ou = outer.material.uniforms; ou.uHoleOn.value = 0; nearMesh.visible = false;
+  if (!outer.visible || ou.uStep.value === 1 && ou.uCell.value <= CELL * FF / 1e6 + 1e-9) return false;   // the big patch is already at full resolution
+  const a = groundAt(0, -1, cam.d * 4), b = groundAt(0, 0, cam.d * 4); if (!a || !b) return false;
+  const cf = CELL * FF / 1e6, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  const gx0 = Math.max(0, Math.min(Wf - NSX, Math.round((mx * 1e6 - X0) / (CELL * FF)) - NSX / 2));
+  const gy0 = Math.max(0, Math.min(Hf - NSY, Math.round((Y0 - my * 1e6) / (CELL * FF)) - NSY / 2));
+  const u = nearMesh.material.uniforms; setI2(u.uStart, gx0, gy0); u.uStep.value = 1;
+  nearRect.set(X0 / 1e6 + (gx0 + 0.5) * cf, Y0 / 1e6 - (gy0 + NSY - 0.5) * cf, X0 / 1e6 + (gx0 + NSX - 0.5) * cf, Y0 / 1e6 - (gy0 + 0.5) * cf);
+  ou.uHole.value.copy(nearRect); ou.uHoleOn.value = 1; nearMesh.visible = true; return true;
+}
+/* country borders: Natural Earth 10m polylines drawn as real 3D lines lying on the terrain -> crisp at any zoom */
+const brdMat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false,
+  uniforms: { ...U, tA: { value: null }, tB: { value: null }, uStart: { value: [0, 0] }, uSize: { value: [1, 1] }, uStep: { value: 1 },
+    uSeg: { value: new THREE.Vector2(1, 1) }, uOrig: { value: new THREE.Vector2() }, uCell: { value: 1 }, uLift: { value: 0.001 } },
+  vertexShader: VS.slice(0, VS.indexOf("void main(){")) + `
+uniform float uLift; out vec3 vC; out float vA;
+void main(){
+  vec2 w = position.xy; float h = hW(w);
+  float red = 0.;
+  if (uSel > 0.) for (int i = 0; i < 4; i++) {                 // does the line touch the selected country?
+    vec2 o = vec2(i == 0 ? 1. : i == 1 ? -1. : 0., i == 2 ? 1. : i == 3 ? -1. : 0.) * .004;
+    vec2 cuv = (w + o - uCW.xy)/(uCW.zw - uCW.xy); cuv.y = 1. - cuv.y;
+    if (isS(textureLod(uCtry, cuv, 0.).r*255.)) red = 1.;
+  }
+  vC = red > .5 ? vec3(.62, .12, .18) : vec3(.18, .36, .42);
+  vA = (uSel > 0. && uIso > .5 && red < .5) ? 0. : (red > .5 ? 1. : .8);
+  if (uStyle > .5) { vC = vec3(.35, .33, .40); vA *= .35; }
+  vec3 L = lonlat(w); L.x = clamp(L.x, -PI, PI);
+  vec3 P = vec3(w, h + uLift);
+  if (uGlobe > 0.) {
+    float cl = cos(L.y); vec3 up = vec3(cl*cos(L.x), cl*sin(L.x), sin(L.y)), pS = up*(RS + h + uLift);
+    if (uGlobe < 1.) { pS = (uGM*vec4(pS, 1.)).xyz; up = mat3(uGM)*up; P = mix(P, pS, uGlobe); }   // flat <-> globe animation (as the terrain)
+    else P = pS;
+    vec3 toCam = normalize(cameraPosition - P);
+    vA *= mix(1., smoothstep(.03, .25, dot(up, toCam)), uGlobe);   // fade towards the horizon instead of piling up
+  }
+  gl_Position = projectionMatrix * viewMatrix * vec4(P, 1.);
+}`,
+  fragmentShader: `precision highp float; in vec3 vC; in float vA; out vec4 o; void main(){ if (vA < .02) discard; o = vec4(vC, vA); }` });
+/* sharp coastline: Natural Earth 10m drawn on a canvas for the visible region */
+let coastE = 1, brdLines = null, coastPath = null, coastCanvas = null, coastTex = null, coastKey = "";
+async function loadCoast() {
+  phase("coast"); await nextFrame();
+  try {
+    sub(); const txt = await fetchText("data/kyst.json"); if (txt != null) { sub("coast.download"); const k = JSON.parse(txt); sub("coast.parse");
+    const e = k.enhed_m / 1e6, parts = [];             // one SVG path string, parsed natively: far faster than 441,000 lineTo calls
+    for (const d of k.ringe) { let x = 0, y = 0, sv = "M"; for (let i = 0; i < d.length; i += 2) { x += d[i]; y += d[i + 1]; sv += (i ? " " : "") + x + " " + y; } parts.push(sv + "Z"); }
+    const p = new Path2D(parts.join("")); coastE = e;
+    sub("coast.path"); coastPath = p; coastCanvas = document.createElement("canvas");
+    coastTex = new THREE.CanvasTexture(coastCanvas); coastTex.flipY = false; coastTex.minFilter = coastTex.magFilter = THREE.LinearFilter; coastTex.generateMipmaps = false;
+    U.uLandHi.value = coastTex; sub("coast.texture"); touch(); }   // missing coast: skip it, borders still load
+  } catch (err) { console.warn("could not read kyst.json", err); }
+  phase("borders"); await nextFrame();
+  try {
+    const txt = await fetchText("data/graenser.json"); if (txt != null) {
+    const k = JSON.parse(txt), e = k.enhed_m / 1e6, seg = [];
+    for (const d of k.linjer) {
+      let x = 0, y = 0; const pts = [];
+      for (let i = 0; i < d.length; i += 2) { x += d[i]; y += d[i + 1]; pts.push(x * e, y * e); }
+      for (let i = 2; i < pts.length; i += 2) seg.push(pts[i - 2], pts[i - 1], 0, pts[i], pts[i + 1], 0);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(seg, 3));
+    brdLines = new THREE.LineSegments(g, brdMat); brdLines.frustumCulled = false; brdLines.renderOrder = 2; scene.add(brdLines);
+    touch(); }
+  } catch (err) { console.warn("could not read graenser.json", err); }
+}
+function drawCoast(r) {
+  if (!coastPath) return;
+  const key = [r.x, r.y, r.z, r.w].map(v => v.toFixed(4)).join();
+  if (key === coastKey) return; coastKey = key;
+  const w = r.z - r.x, h = r.w - r.y, S = 2048, cw = w >= h ? S : Math.max(64, Math.round(S * w / h)), ch = h > w ? S : Math.max(64, Math.round(S * h / w));
+  if (coastCanvas.width !== cw || coastCanvas.height !== ch) { coastCanvas.width = cw; coastCanvas.height = ch; coastTex.dispose(); }
+  const c = coastCanvas.getContext("2d");
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#000"; c.fillRect(0, 0, cw, ch);
+  c.setTransform(cw / w, 0, 0, -ch / h, -r.x * cw / w, r.w * ch / h);   // world -> canvas, north up
+  c.save(); c.scale(coastE, coastE); c.fillStyle = "#f00"; c.fill(coastPath, "evenodd"); c.restore();   // red channel: land (path is in 250 m units)
+  coastTex.needsUpdate = true; U.uHiRect.value.copy(r); U.uHiOn.value = 1;
+}
+
+
+/* ---------- Render ---------- */
+const dpr = devicePixelRatio || 1; let sizeKey = "";
+const rArea = r => (r.z - r.x) * (r.w - r.y);
+function render(hq) {
+  placeCam();
+  let pr;
+  U.uShadow.value = hq ? 1 : 0;
+  if (hq) { fastMesh.visible = false; updatePatch(patchMesh, PSX, PSY, LV_SHARP); const nr = updateNear(patchMesh);
+    if (patchMesh.visible) drawCoast(nr && rArea(nearRect) < rArea(U.uPatch.value) ? nearRect : U.uPatch.value);   // the smaller rectangle -> sharper coast and borders
+    pr = Math.min(dpr * 2, 8192 / Math.max(innerWidth, innerHeight), 3); }
+  else { patchMesh.visible = false; updatePatch(fastMesh, 1024, 512, LV_FAST);
+    updateNear(fastMesh);
+    pr = Math.min(dpr, 1.25); }
+  const key = pr + "x" + innerWidth + "x" + innerHeight;
+  if (key !== sizeKey) { sizeKey = key; renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); }
+  if (brdLines) { const bu = brdMat.uniforms, lv = playing && LVP ? LVP[0] : LV_SHARP[0]; bu.tA.value = lv.tA; bu.tB.value = lv.tB; setI2(bu.uSize, lv.w, lv.h);
+    bu.uOrig.value.set(X0 / 1e6, Y0 / 1e6); bu.uCell.value = CELL * lv.f / 1e6; bu.uLift.value = cam.d * 0.0015; }
+  let tr = performance.now(); renderer.render(scene, camera); const tg = performance.now();
+  if (TEST === 5 && playing) { for (const e of pool2) e.style.display = "none"; } else drawLabels(); TL.gl = tg - tr; TL.lbl = performance.now() - tg;
+  $("hq").textContent = hq ? "Sharp view" : "Fast view";
+  $("nal").setAttribute("transform", `rotate(${-cam.az * 180 / Math.PI})`);
+}
+
+/* ---------- Sliced rendering while playing ("nice 19" for the GPU) ----------
+   The GPU can't be interrupted, and the same GPU puts the page (the year number) on the screen. A whole map frame
+   took 135-220 ms GPU, so the year number stood still meanwhile. While playing, the map is drawn into an offscreen
+   image in small pieces (parts of each mesh), a few ms of GPU per screen frame, and shown when complete. The year
+   number, slider and total update every screen frame in between. */
+const GPU_BUDGET = 10;                              // ms of GPU work per screen frame for the map + preparation
+let vjob = null, itemEst = 5, prepEst = 6, viewRT = null;
+const v2 = new THREE.Vector2();
+const presentMat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: { tex: { value: null } },
+  vertexShader: `void main(){ gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader: `precision highp float; uniform sampler2D tex; out vec4 o; void main(){ o = texelFetch(tex, ivec2(gl_FragCoord.xy), 0); }` });
+const presentScene = new THREE.Scene(); { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), presentMat); m.frustumCulled = false; presentScene.add(m); }
+const PARTS = new Map();                             // object -> number of pieces
+function startView(keepSize) {                              // like render(false), but only sets up; the drawing happens in stepView
+  placeCam(); U.uShadow.value = 0;
+  patchMesh.visible = false; updatePatch(fastMesh, 1024, 512, LV_FAST); updateNear(fastMesh);
+  const pr = keepSize ? renderer.getPixelRatio() : Math.min(dpr, 1.25), key = pr + "x" + innerWidth + "x" + innerHeight;
+  let resized = false;
+  if (key !== sizeKey) { sizeKey = key; renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); resized = true; }
+  renderer.getDrawingBufferSize(v2);
+  if (!viewRT) viewRT = new THREE.WebGLRenderTarget(v2.x, v2.y, { samples: 4, depthBuffer: true });
+  else if (viewRT.width !== v2.x || viewRT.height !== v2.y) viewRT.setSize(v2.x, v2.y);
+  if (brdLines) { const bu = brdMat.uniforms, lv = LVP ? LVP[0] : LV_SHARP[0]; bu.tA.value = lv.tA; bu.tB.value = lv.tB; setI2(bu.uSize, lv.w, lv.h);
+    bu.uOrig.value.set(X0 / 1e6, Y0 / 1e6); bu.uCell.value = CELL * lv.f / 1e6; bu.uLift.value = cam.d * 0.0015; }
+  if (!PARTS.size) { PARTS.set(coarseMesh, 16); PARTS.set(fastMesh, 8); PARTS.set(nearMesh, 8); if (brdLines) PARTS.set(brdLines, 2); }
+  if (brdLines && !PARTS.has(brdLines)) PARTS.set(brdLines, 2);
+  const items = [];
+  for (const o of scene.children) if (o.visible) {
+    const g = o.geometry, cnt = g.index ? g.index.count : g.attributes.position.count, unit = o.isLineSegments ? 2 : 3;
+    const n = PARTS.get(o) || 1, per = Math.ceil(cnt / n / unit) * unit;
+    for (let s0 = 0; s0 < cnt; s0 += per) items.push({ o, s0, c: Math.min(per, cnt - s0) });
+  }
+  items.sort((x, y) => (x.o.renderOrder || 0) - (y.o.renderOrder || 0));   // borders (transparent) last
+  const t0 = performance.now();
+  vjob = { all: resized, items, i: 0, labels: TEST === 5 ? [] : computeLabels(), az: cam.az, t0: frameNow };
+  TL.lbl = performance.now() - t0;
+}
+function stepView(n) {                              // draw n pieces; when all are drawn, show the image and its labels
+  const vis = scene.children.map(o => o.visible), ac = renderer.autoClear;
+  renderer.setRenderTarget(viewRT);
+  for (let k = 0; k < n && vjob.i < vjob.items.length; k++, vjob.i++) {
+    const it = vjob.items[vjob.i];
+    for (const o of scene.children) o.visible = o === it.o;
+    renderer.autoClear = vjob.i === 0; it.o.geometry.setDrawRange(it.s0, it.c);
+    renderer.render(scene, camera);
+    it.o.geometry.setDrawRange(0, Infinity);
+  }
+  scene.children.forEach((o, i) => o.visible = vis[i]); renderer.autoClear = ac;
+  renderer.setRenderTarget(null);
+  if (vjob.i < vjob.items.length) return false;
+  presentMat.uniforms.tex.value = viewRT.texture; renderer.render(presentScene, blurCam);
+  applyLabels(vjob.labels);
+  $("nal").setAttribute("transform", `rotate(${-vjob.az * 180 / Math.PI})`);
+  if (TL.on) TL.views.push(+(frameNow - vjob.t0).toFixed(1));
+  vjob = null; return true;
+}
+
+/* GPU timers (EXT_disjoint_timer_query_webgl2, where the browser offers it): GPU time of a block, filled in a few frames later */
+const glx = renderer.getContext(), tqx = glx.getExtension("EXT_disjoint_timer_query_webgl2"), tqPend = [];
+let tqBusy = false;
+function gpuT(label, rec, fn, cb) {
+  if (!tqx || tqBusy || !rec) return fn();
+  const q = glx.createQuery(); tqBusy = true; glx.beginQuery(tqx.TIME_ELAPSED_EXT, q);
+  try { return fn(); } finally { glx.endQuery(tqx.TIME_ELAPSED_EXT); tqBusy = false; tqPend.push({ q, label, rec, cb }); }
+}
+function gpuPoll() {
+  const dis = tqx && glx.getParameter(tqx.GPU_DISJOINT_EXT);
+  for (let i = tqPend.length - 1; i >= 0; i--) { const p = tqPend[i];
+    if (!glx.getQueryParameter(p.q, glx.QUERY_RESULT_AVAILABLE)) continue;
+    if (!dis) { const ms = glx.getQueryParameter(p.q, glx.QUERY_RESULT) / 1e6; p.rec[p.label] = +ms.toFixed(1); if (p.cb) p.cb(ms); }
+    glx.deleteQuery(p.q); tqPend.splice(i, 1); }
+}
+
+/* ---------- Play timing log (shown under "play" in the Debug panel; double-click the compass) ---------- */
+const PLAY_SPEED = 2;                                 // data steps (5 years) per second -> one label year every 1000 / (2 * 5) = 100 ms
+const TL = { on: false, t0: 0, frames: [], yrs: [], sw: null, gl: 0, lbl: 0 };
+let renderFence = null, skipped = 0, yearPosClock = 0;
+let frameNow = 0, play0 = null, TEST = 0;   // Play test level (Debug panel), each adds one part: 1 year number, 2 + slider, 3 + total, 4 + data (setYear, no drawing), 5 + drawing without city labels
+const TESTS = ["off", "1 year", "2 + slider", "3 + total", "4 + data", "5 + render, no labels"];
+function playStats() {
+  if (!TL.frames.length) return null;
+  const r1 = v => +v.toFixed(1), st = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y);
+    return { n: a.length, min: r1(s[0]), med: r1(s[s.length >> 1]), max: r1(s[s.length - 1]), mean: r1(a.reduce((x, y) => x + y, 0) / a.length) }; };
+  const dts = TL.frames.slice(1).map(f => f.dt), med = st(dts)?.med || 16.7;
+  const yi = TL.yrs.slice(1).map((y, i) => r1(y[1] - TL.yrs[i][1]));
+  return {
+    target_year_ms: r1(1000 / (PLAY_SPEED * 5)),
+    year_ms: st(yi), year_intervals: yi.join(" "),
+    frame_ms: st(dts), dropped: dts.filter(d => d > 1.5 * med).length, skipped_gpu_busy: TL.frames.filter(f => f.skip).length,
+    work_ms: st(TL.frames.map(f => f.work)),
+    map_images: TL.views ? TL.views.length : 0, map_image_ms: TL.views ? st(TL.views) : null, est: { item_ms: r1(itemEst), prep_step_ms: r1(prepEst) },
+    switches: TL.frames.filter(f => f.sw).map(f => ({ t: f.t, yr: f.yr, dt: f.dt, work: f.work, ...f.sw })),
+    slowest: [...TL.frames].sort((x, y) => y.dt - x.dt).slice(0, 10),
+  };
+}
+
+let prev = performance.now();
+function loop(now) {
+  frameNow = now;
+  const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+  if (morph) stepMorph(now);
+  if (northAnim && !morph) stepNorth(dt);
+  if (keys.size && !morph) {
+    const ctrl = ctrlDown, sp = cam.d * 0.9 * dt;
+    const k = n => keys.has(n);
+    if (k("+") || k("=")) cam.d *= Math.exp(-1.6 * dt);
+    if (k("-") || k("_")) cam.d *= Math.exp(1.6 * dt);
+    if (ctrl) {
+      if (k("ArrowLeft")) rotCam(-1.2 * dt); if (k("ArrowRight")) rotCam(1.2 * dt);
+      if (k("ArrowUp")) cam.tilt += 0.8 * dt; if (k("ArrowDown")) cam.tilt -= 0.8 * dt;
+    } else {
+      if (k("PageUp")) cam.tilt += 0.8 * dt; if (k("PageDown")) cam.tilt -= 0.8 * dt;
+      if (k("q") || k("Q")) rotCam(-1.2 * dt); if (k("e") || k("E")) rotCam(1.2 * dt);
+      { const v = 0.8 * dt;                              // WASD: move the viewport over the whole picture (the globe slides the other way)
+        if (k("w") || k("W")) shift.y += v; if (k("s") || k("S")) shift.y -= v; if (k("a") || k("A")) shift.x += v; if (k("d") || k("D")) shift.x -= v;   // move the viewport, like the arrows
+        shift.x = Math.max(-0.9, Math.min(0.9, shift.x)); shift.y = Math.max(-0.9, Math.min(0.9, shift.y)); }
+      let fx = 0, fy = 0;
+      if (k("ArrowUp")) fy += 1; if (k("ArrowDown")) fy -= 1; if (k("ArrowLeft")) fx -= 1; if (k("ArrowRight")) fx += 1;
+      if (fx || fy) panCam(fx, fy, sp, true);
+    }
+    clampCam(); touch();
+  }
+  let w0 = performance.now(), tSet = 0, tRnd = 0, tPrep = 0; const fr = {}; if (tqx) gpuPoll();
+  /* skip a frame while the GPU is still busy with the previous one: queued frames are what made dragging lag.
+     The next frame drawn then shows the camera (and year) as they are now. */
+  let gpuBusy = false;
+  if (renderFence) { gpuBusy = glx.clientWaitSync(renderFence, 0, 0) === glx.TIMEOUT_EXPIRED; if (!gpuBusy) { glx.deleteSync(renderFence); renderFence = null; } }
+  if (gpuBusy) { fr.skip = 1; skipped++; }
+  if (playing) {                                      // position from the clock (frame timestamps), not summed frame times: a slow frame can't slow the play down
+    if (!play0) play0 = { t: now, pos: yearPos };
+    let p = play0.pos + (now - play0.t) * PLAY_SPEED / 1000;
+    const end = p >= years.length - 1; if (end) p = years.length - 1;
+    yearPosClock = p;
+    TL.sw = null;
+    if (TEST && TEST < 4) {                           // test levels 1-3: no data, no GPU, no drawing
+      yearPos = p; const a = Math.floor(p), b = Math.min(years.length - 1, a + 1), t = p - a;
+      const yl = String(Math.round(years[a] + t * (years[b] - years[a])));
+      if ($("yr").textContent !== yl) { $("yr").textContent = yl; TL.yrs.push([+yl, +(now - TL.t0).toFixed(1)]); }
+      if (TEST >= 2) $("year").value = p;
+      if (TEST >= 3) { const tot = meta.totaler[years[a]] * (1 - t) + meta.totaler[years[b]] * t;
+        $("tot").textContent = `${(tot / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`; }
+    } else {
+      uiYear(p);                                      // year number, slider and total follow the clock every frame, whatever the map does
+      if (end) setYear(p);
+      else if (TEST === 4 && !gpuBusy) setYear(p);    // test 4: data without drawing
+    }
+    tSet = performance.now() - w0;
+    if (end) setPlay(false);
+  }
+  if (sliding) {                                     // a slider is held: while it moves, draw nothing (the slider stays smooth).
+    if (now - slideT < 150) vjob = null;             // it moved: drop the unfinished map image (abort)
+    else if (!gpuBusy) {                             // held still: draw a map image in small pieces, dropped again if it moves
+      if (pendingYear !== null) { const v = pendingYear; pendingYear = null; setYear(v); }
+      if (!vjob && dirty) startView(true);
+      if (vjob) { const n = Math.max(1, Math.floor(GPU_BUDGET / itemEst));
+        gpuT("gpu_view", fr, () => { if (stepView(n)) dirty = false; }, ms => { itemEst = Math.max(0.5, 0.7 * itemEst + 0.3 * ms / n); });
+        renderFence = glx.fenceSync(glx.SYNC_GPU_COMMANDS_COMPLETE, 0); glx.flush(); }
+    }
+    requestAnimationFrame(loop); return;
+  }
+  if (pendingYear !== null && !gpuBusy && !playing) { const v = pendingYear; pendingYear = null; setYear(v); }
+  const idle = now - lastMove > 260 && !keys.size && !drag && !playing && !morph;
+  const skip = playing && TEST >= 1 && TEST <= 4;
+  let sent = false;
+  if (playing && !skip) {                             // sliced: preparation step(s), then pieces of the map image, within GPU_BUDGET
+    if (!gpuBusy) {
+      let budget = GPU_BUDGET;
+      if (playJob) { gpuT("gpu_prep", fr, () => runPlayJob(fr, Math.max(1, Math.floor(budget / prepEst))), ms => { prepEst = Math.max(0.5, 0.7 * prepEst + 0.3 * ms / (fr.psteps || 1)); }); budget -= (fr.psteps || 1) * prepEst; sent = true; }
+      if (!vjob) { const p0 = performance.now(); setYear(yearPosClock); startView(); tSet = performance.now() - p0; }
+      const n = vjob.all ? 1e9 : Math.max(1, Math.floor(Math.max(0, budget) / itemEst)); fr.items = Math.min(n, vjob.items.length);   // a resized canvas is blank: draw the first image at once
+      const r0 = performance.now(); gpuT("gpu_view", fr, () => { if (stepView(n)) fr.shown = 1; }, ms => { if (n < 1e9) itemEst = Math.max(0.5, 0.7 * itemEst + 0.3 * ms / fr.items); }); tRnd = performance.now() - r0; sent = true;
+      dirty = false;
+    }
+  } else
+  if (dirty && !skip && !gpuBusy) { const r0 = performance.now(); gpuT("gpu_render", fr, () => render(false)); dirty = false; tRnd = performance.now() - r0; sent = true; }
+  else if (idle && !hqDone && !gpuBusy) { render(true); hqDone = true; sent = true;
+    if (firstHQ) { const r = firstHQ; firstHQ = null; requestAnimationFrame(() => r()); } }
+  if (TL.last) dtAvg = 0.8 * dtAvg + 0.2 * Math.min(200, now - TL.last);
+  if (playJob && playing && skip && TEST === 4 && !gpuBusy) { gpuT("gpu_prep", fr, () => runPlayJob(fr)); sent = true; }
+  if (sent) { renderFence = glx.fenceSync(glx.SYNC_GPU_COMMANDS_COMPLETE, 0); glx.flush(); }   // the next frame waits for all of this.
+  // flush: without drawing to the screen Chrome kept the commands (and the fence) back, so the fence never came true
+  if ((prepJob || rankJob) && !(playing && TEST >= 1 && TEST <= 3)) tPrep = runPrep(playing ? 4 : 12);      // prefetch the next year in small slices
+  if (TL.on && TL.frames.length < 5000) {
+    const r1 = v => +v.toFixed(1), last = TL.frames[TL.frames.length - 1];
+    TL.frames.push(Object.assign(fr, { t: r1(now - TL.t0), dt: last ? r1(now - TL.last) : 0, yr: +$("yr").textContent, work: r1(performance.now() - w0),
+      set: r1(tSet), render: r1(tRnd), gl: r1(TL.gl), labels: r1(TL.lbl), prep: r1(tPrep), ...(TL.sw ? { sw: TL.sw } : {}) }));
+    TL.last = now; TL.sw = null;
+    if (!playing) { TL.on = false; console.log("play timing", playStats()); }
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Input ---------- */
+const KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "=", "-", "_", "PageUp", "PageDown", "q", "Q", "e", "E", "w", "W", "a", "A", "s", "S", "d", "D"]);
+let ctrlDown = false;
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" && e.key.startsWith("Arrow")) return;
+  ctrlDown = e.ctrlKey;
+  if ((e.ctrlKey || e.metaKey) && ["+", "=", "-", "_", "0"].includes(e.key)) return;   // Ctrl/Cmd +/-/0 is the browser's own zoom
+  if (KEYS.has(e.key)) { keys.add(e.key); e.preventDefault(); }
+});
+let northAnim = false, northSign = 0, lockAx = null;                  // animated "north up": twice the speed of Ctrl+arrow (1.2 rad/s)
+const northUp = () => { lockAx = null; northAnim = true; northSign = 0; touch(); };
+const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+function stepNorth(dt) {
+  if (globe()) syncToCam();
+  const az = wrapA(cam.az), step = 2.4 * dt;
+  if (Math.abs(az) <= step) { cam.az = 0; if (globe()) syncFromCam(); northAnim = false; lockAx = new THREE.Vector3(0, 0, 1); touch(); return; }
+  if (!northSign) {                                    // find which way rotCam turns towards north
+    rotCam(step); if (globe()) syncToCam(); const better = Math.abs(wrapA(cam.az)) < Math.abs(az);
+    rotCam(-step); northSign = better ? 1 : -1;
+  }
+  rotCam(northSign * step); touch();
+}
+$("nord").onclick = northUp;
+addEventListener("keydown", e => { if ((e.key === "n" || e.key === "N" || e.key === "Home") && e.target.tagName !== "INPUT") northUp(); });
+addEventListener("keyup", e => { ctrlDown = e.ctrlKey; keys.delete(e.key); keys.delete(e.key.toLowerCase()); keys.delete(e.key.toUpperCase()); });
+addEventListener("blur", () => keys.clear());
+
+let drag = null, multi = false;                      // multi: this gesture has had two pointers down - no select on release
+const ptrs = new Map();                                // active pointers by id (touch: two fingers)
+const two = () => { const [a, b] = ptrs.values(); return { dist: Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)), ang: Math.atan2(b.y - a.y, b.x - a.x), my: (a.y + b.y) / 2 }; };
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("pointerdown", e => {
+  canvas.setPointerCapture(e.pointerId); canvas.classList.add("drag"); $("tip").style.display = "none";
+  if (!ptrs.size) multi = false; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size > 1) { multi = true; drag = two(); }
+  else drag = { x: e.clientX, y: e.clientY, rot: e.button === 2 || e.shiftKey };
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drag) { if (e.pointerType !== "touch") hover(e); return; }
+  const p = ptrs.get(e.pointerId); if (!p) return; p.x = e.clientX; p.y = e.clientY;
+  if (morph) { if (ptrs.size > 1) drag = two(); else { drag.x = e.clientX; drag.y = e.clientY; } return; }   // flat <-> globe animation: the view doesn't move
+  if (ptrs.size > 1) {                                 // two fingers: pinch zooms, twist turns the map with them, moving both up/down tilts
+    const g = two(); cam.d *= drag.dist / g.dist; rotCam(wrapA(g.ang - drag.ang)); cam.tilt -= (g.my - drag.my) * 0.004; drag = g;
+    clampCam(); touch(); return;
+  }
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+  if (drag.rot) { rotCam(-dx * 0.005); cam.tilt -= dy * 0.004; }
+  else {
+    const A = globe() && sphereAt(e.clientX - dx, e.clientY - dy), B = A && sphereAt(e.clientX, e.clientY);
+    if (A && B) {                                       // globe: turn it so the point grabbed stays under the mouse
+      const q = new THREE.Quaternion().setFromUnitVectors(B, A); gP.applyQuaternion(q).normalize(); gF.applyQuaternion(q);
+      gF.addScaledVector(gP, -gF.dot(gP)).normalize(); syncToCam();
+    } else if (!globe() && planeAt(e.clientX - dx, e.clientY - dy, tmpA) && planeAt(e.clientX, e.clientY, tmpB)) {   // flat: the grabbed point stays under the mouse
+      cam.x += tmpA.x - tmpB.x; cam.y += tmpA.y - tmpB.y;
+    } else {
+      const s = cam.d * 2 * Math.tan(camera.fov * Math.PI / 360) / innerHeight;
+      const my = dy / Math.max(0.35, Math.cos(cam.tilt));
+      panCam(-dx, my, s);
+    }
+  }
+  clampCam(); touch();
+});
+const endDrag = e => {                                // re-base on the remaining finger(s) so the map doesn't jump
+  if (!ptrs.delete(e.pointerId)) return; const [a] = ptrs.values();
+  drag = !a ? null : ptrs.size > 1 ? two() : { x: a.x, y: a.y, rot: false };
+  if (!drag) canvas.classList.remove("drag");
+};
+canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag); canvas.addEventListener("lostpointercapture", endDrag);
+canvas.addEventListener("wheel", e => { e.preventDefault(); if (morph) return; cam.d *= Math.exp(e.deltaY * 0.0012); clampCam(); touch(); }, { passive: false });
+
+/* view ray -> first cell it hits in the terrain */
+function pick(cx, cy) {
+  ray.setFromCamera({ x: cx / innerWidth * 2 - 1, y: -(cy / innerHeight) * 2 + 1 }, camera);
+  const o = ray.ray.origin, d = ray.ray.direction;
+  if (globe()) {
+    const out = raySphere(o, d, RS + U.uExag.value * 1.05); if (!out || out[1] < 0) return null;
+    const inn = raySphere(o, d, RS), t0 = Math.max(0, out[0]), t1 = inn && inn[0] > 0 ? inn[0] : out[1], N = 500, Q = new THREE.Vector3();
+    for (let i = 0; i <= N; i++) {
+      const t = t0 + (t1 - t0) * i / N; Q.copy(o).addScaledVector(d, t);
+      const r = Q.length(), lo = Math.atan2(Q.y, Q.x) * 180 / Math.PI, la = Math.asin(Q.z / r) * 180 / Math.PI;
+      const [mx, my] = moll(lo, la), X = mx / 1e6, Y = my / 1e6, [gx, gy] = toG(X, Y);
+      const f = sel && ctry && !isSel(ctry[gy * W + gx]) ? 0 : 1;
+      const qh = qH(gx, gy); if (r - RS <= shapeJS(qh) * U.uExag.value * f + 1e-4 && (qh > 0 || i === N)) return [gx, gy, X, Y];
+    }
+    return null;
+  }
+  if (d.z >= 0) return null;
+  const zTop = U.uExag.value * 1.05, t0 = Math.max(0, (o.z - zTop) / -d.z), t1 = o.z / -d.z, N = 400;
+  let g = null;
+  for (let i = 0; i <= N; i++) {
+    const t = t0 + (t1 - t0) * i / N, X = o.x + d.x * t, Y = o.y + d.y * t, Z = o.z + d.z * t;
+    const [gx, gy] = toG(X, Y);
+    const f = sel && ctry && !isSel(ctry[gy * W + gx]) ? 0 : 1;
+    const qh = qH(gx, gy); if (Z <= shapeJS(qh) * U.uExag.value * f + 1e-4 && qh > 0) return [gx, gy, X, Y];
+    if (i === N) g = [gx, gy, X, Y];
+  }
+  return g;
+}
+/* hover */
+let hoverT = 0;
+function hover(e) {
+  if (morph) { $("tip").style.display = "none"; return; }
+  const now = performance.now(); if (now - hoverT < 40) return; hoverT = now;
+  const tip = $("tip"), g = pick(e.clientX, e.clientY);
+  const pop = g ? popAt(g[0], g[1]) : 0;
+  if (!g || pop < 1) { tip.style.display = "none"; return; }
+  const [lon, lat] = imoll(g[2] * 1e6, g[3] * 1e6);
+  let near = null, nd = 1e9; for (const c of ranked) { const dd = Math.hypot(c.gx - g[0], c.gy - g[1]); if (dd < nd) { nd = dd; near = c; } }
+  const id = ctry ? ctry[g[1] * W + g[0]] : 0;
+  tip.replaceChildren();
+  const r = pop > 1000 ? 100 : 1;
+  const b = document.createElement("b"); b.textContent = "≈ " + nf.format(Math.round(pop / r) * r) + " people";
+  const s1 = document.createElement("div");
+  s1.textContent = `in ${CELL / 1000}×${CELL / 1000} km · ${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}` + (near && nd < 8 ? ` · near ${near.navn}` : "");
+  tip.append(b, s1);
+  if (id && ctryNames[id]) { const s2 = document.createElement("div"); s2.textContent = ctryNames[id].navn + (sel ? "" : " · click to select"); tip.append(s2); }
+  tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
+}
+/* selection: click selects one country, Ctrl+click adds/removes a country */
+const selSet = new Set(), selData = new Uint8Array(256);
+const isSel = id => selSet.has(id);
+function syncSel() {
+  selData.fill(0); for (const id of selSet) selData[id] = 255;
+  if (!U.uSelT.value) U.uSelT.value = mkTex(selData, 256, 1, false); else U.uSelT.value.needsUpdate = true;
+  sel = selSet.size ? [...selSet][selSet.size - 1] : 0; U.uSel.value = selSet.size ? 1 : 0;
+  selMax(); showSel(); touch();
+}
+const lut = new Float64Array(256);
+function selTotal() {
+  if (!sel) return 0;
+  const A = qRaw[years[curA]], B = qRaw[years[curB]], t = mixT; let sa = 0, sb = 0;
+  for (let k = 0; k < idx.length; k++) if (isSel(ctry[idx[k]])) { sa += lut[A[k]]; sb += lut[B[k]]; }
+  return sa * (1 - t) + sb * t;
+}
+function showSel() {
+  const box = $("sel");
+  if (!sel) { box.hidden = true; return; }
+  box.hidden = false;
+  const names = [...selSet].map(id => ctryNames[id] ? ctryNames[id].navn : "?");
+  $("selname").textContent = names.length <= 3 ? names.join(" + ") : names.slice(0, 2).join(" + ") + ` + ${names.length - 2} more`;
+  const tot = selTotal();
+  $("selpop").textContent = tot >= 1e6 ? (tot / 1e6).toLocaleString("en-GB", { maximumFractionDigits: 1 }) + " million people" : nf.format(Math.round(tot)) + " people";
+}
+function selMax() {                                  // colours relative to the selected country's tallest spike
+  if (!sel) { U.uSMax.value = 1; return; }
+  const A = qRaw[years[curA]], B = qRaw[years[curB]]; let m = 1;
+  if (SMOOTH) {
+    const FA = full(years[curA]), FB = full(years[curB]), inC = k => isSel(ctry[idx[k]]);
+    let p = 1;
+    for (const k of new Set([...topCells(A, inC, 150), ...topCells(B, inC, 150)])) {
+      const gx = idx[k] % W, gy = Math.floor(idx[k] / W);
+      p = Math.max(p, blurPop(i => FA[i], gx, gy), blurPop(i => FB[i], gx, gy));
+    }
+    U.uSMax.value = Math.max(0.05, shapeJS(Math.log1p(p) / L)); return;
+  }
+  for (let k = 0; k < idx.length; k++) if (isSel(ctry[idx[k]])) { const q = Math.max(A[k], B[k]); if (q > m) m = q; }
+  U.uSMax.value = Math.max(0.05, shapeJS(m / 255));
+}
+function setSel(id) {                                // plain click: select only this country (clicking it again deselects)
+  const only = selSet.size === 1 && selSet.has(id); selSet.clear(); if (id && !only) selSet.add(id); syncSel();
+}
+function toggleSel(id) { if (!id) return; if (selSet.has(id)) selSet.delete(id); else selSet.add(id); syncSel(); }   // Ctrl+click
+let down = null;
+canvas.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+canvas.addEventListener("pointerup", e => {
+  if (!down || !ctry || multi || morph) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+  if (moved > 5 || dt > 500 || e.button !== 0) return;
+  const g = pick(e.clientX, e.clientY);
+  const id = g ? ctry[g[1] * W + g[0]] || 0 : 0;
+  if (e.ctrlKey || e.metaKey) toggleSel(id); else setSel(id);
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && sel) { selSet.clear(); syncSel(); } });
+canvas.addEventListener("pointerleave", () => { $("tip").style.display = "none"; });
+
+/* ---------- Controls ---------- */
+const setPlay = on => { playing = on; play0 = null;
+  if (years) { forceSwitch = true; held = false; vjob = null; if (!on) { playJob = null; LVP = null; setYear(yearPos); } }   // start: bind play textures; stop: full resolution again
+  if (on) { Object.assign(TL, { on: true, t0: performance.now(), frames: [], yrs: [[+$("yr").textContent, 0]], views: [], sw: null }); prefetch(Math.min(years.length - 1, Math.floor(yearPos) + 1)); } $("play").setAttribute("aria-pressed", on); $("play").textContent = on ? "❚❚ Pause" : "▶ Play"; touch(); };
+$("play").onclick = () => { if (!playing && yearPos >= years.length - 1) setYear(0); setPlay(!playing); };
+let pendingYear = null, sliding = false, slideT = 0;
+for (const id of ["year", "exag", "smooth"]) { const el = $(id);
+  el.addEventListener("pointerdown", () => { sliding = true; slideT = performance.now(); }); el.addEventListener("input", () => { slideT = performance.now(); });
+  for (const ev of ["pointerup", "pointercancel", "change", "blur"]) el.addEventListener(ev, () => { if (sliding) { sliding = false; vjob = null; touch(); } }); }
+$("year").oninput = e => { const v = +e.target.value; if (playing) setPlay(false);   // the slider and the year number follow at once; the map follows when the GPU is free
+  pendingYear = v; const a = Math.floor(v), b = Math.min(years.length - 1, a + 1), t = v - a;
+  $("yr").textContent = String(Math.round(years[a] + t * (years[b] - years[a])));
+  $("tot").textContent = `${((meta.totaler[years[a]] * (1 - t) + meta.totaler[years[b]] * t) / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`; };   // read the value first: stopping play rewrote the slider
+for (const [b, p] of [["foldtop", "top"], ["foldbot", "bot"]]) $(b).onclick = () => { const m = $(p).classList.toggle("min"); $(b).textContent = m ? "+" : "–"; $(b).setAttribute("aria-expanded", !m); };
+addEventListener("keydown", e => { if ((e.key === "h" || e.key === "H") && e.target.tagName !== "INPUT") document.body.classList.toggle("hideui"); });
+/* flat <-> globe: animated over MORPH_MS. U.uGlobe goes smoothly from 0 (flat) to 1 (globe); in between the shaders blend each
+   point's flat and globe positions (see uGM in placeCam). Input is ignored meanwhile. 0 and 1 are exactly the plain flat map / globe. */
+let morph = null;                                     // { p: 0 flat .. 1 globe, linear in time, to: 0 or 1, t: last step }
+const MORPH_MS = 1000, ease = p => p * p * (3 - 2 * p);
+function globeVis() {                                 // sea under the map: the flat ground fades out (shader), the globe's ocean sphere only on the globe
+  const g = U.uGlobe.value; groundMesh.visible = g < 1; oceanMesh.visible = g >= 1; groundMesh.material.depthWrite = g <= 0;
+}
+function setGlobe(on, anim) {
+  $("glob").setAttribute("aria-pressed", on); $("glob").textContent = on ? "Globe" : "Flat map";
+  if (anim) {
+    if (!morph) { if (on) syncFromCam(); morph = { p: U.uGlobe.value, to: on ? 1 : 0, t: performance.now() }; }
+    else morph.to = on ? 1 : 0;                       // pressed again during the animation: turn back
+    $("tip").style.display = "none"; touch(); return;
+  }
+  morph = null; U.uGlobe.value = on ? 1 : 0; globeVis(); if (on) syncFromCam();
+  coastKey = ""; touch();
+}
+function stepMorph(now) {
+  const s = Math.max(0, now - morph.t) / MORPH_MS; morph.t = Math.max(morph.t, now);
+  morph.p = Math.min(1, Math.max(0, morph.p + (morph.to ? s : -s)));
+  if (vjob) return;                                   // a map image is being drawn in pieces (playing): it keeps the state it started with
+  if (morph.p === morph.to) { setGlobe(!!morph.to); return; }   // done: exactly the plain globe / flat map
+  U.uGlobe.value = ease(morph.p); globeVis(); touch();
+}
+const globeTo = () => morph ? !!morph.to : globe();    // globe now, or the globe is where the animation goes
+$("glob").onclick = () => setGlobe(!globeTo(), true);
+addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && e.target.tagName !== "INPUT") setGlobe(!globeTo(), true); });
+
+/* debug: shows all camera parameters so a view can be reproduced */
+function camParams() {
+  syncToCam();
+  const lon = Math.atan2(gP.y, gP.x) * 180 / Math.PI, lat = Math.asin(Math.max(-1, Math.min(1, gP.z))) * 180 / Math.PI;
+  return { lon: +lon.toFixed(3), lat: +lat.toFixed(3), az: +cam.az.toFixed(4), d: +cam.d.toFixed(3), tilt: +cam.tilt.toFixed(4),
+    exag: +U.uExag.value.toFixed(3), globe: globe(), iso: !!U.uIso.value, year: years[Math.round(yearPos)],
+    w: innerWidth, h: innerHeight, fov: camera.fov, shift: { x: +shift.x.toFixed(4), y: +shift.y.toFixed(4) }, startup_ms: startup.ms, guess_ms: startup.exp, sub_ms: startup.sub, ver: startup.ver, skipped_total: skipped, test: TESTS[TEST], tiles: +tileFrac.toFixed(2), gpu_timer: !!tqx, smooth: SMOOTH, play: playStats() };
+}
+function showDbg() { $("dbgt").textContent = JSON.stringify(camParams()).replace(/,"/g, ', "').replace(/":/g, '": '); }   // compact: fills the width, few lines
+$("dbgb").onclick = () => { $("dbg").hidden = !$("dbg").hidden; $("hq").hidden = $("dbg").hidden; if (!$("dbg").hidden) showDbg(); };   // the view-quality badge is a debug aid
+$("dbgy").onclick = () => { TEST = (TEST + 1) % TESTS.length; $("dbgy").textContent = "Test: " + TESTS[TEST]; $("dbgy").setAttribute("aria-pressed", TEST > 0); };
+$("dbgx").onclick = () => { $("dbg").hidden = true; $("hq").hidden = true; };
+$("nord").addEventListener("dblclick", () => {         // hidden debug: double-click the compass
+  const show = $("dbgb").hidden; $("dbgb").hidden = !show; if (!show) { $("dbg").hidden = true; $("hq").hidden = true; } });
+$("dbgc").onclick = () => { showDbg(); try { navigator.clipboard.writeText($("dbgt").textContent); $("dbgc").textContent = "Copied"; setTimeout(() => $("dbgc").textContent = "Copy", 1500); } catch (e) {} };
+setInterval(() => { if (!$("dbg").hidden) showDbg(); }, 500);
+
+/* smoothing slider */
+{ let tmo = 0; $("smooth").oninput = e => { clearTimeout(tmo); const go = () => { if (sliding) { tmo = setTimeout(go, 100); return; } SMOOTH = +e.target.value; applySmooth(); }; tmo = setTimeout(go, 120); }; }
+
+/* style: classic or rayshader-like (pale, raw spikes, ambient occlusion, only the selected country) */
+function setStyle(on) {
+  U.uStyle.value = on ? 1 : 0; document.body.classList.toggle("rs", on); $("style").setAttribute("aria-pressed", on);
+  renderer.setClearColor(on ? 0xfbf3ef : 0xdfe9f0);
+  if (on) { SMOOTH = 0; $("smooth").value = 0; if (sel) { U.uIso.value = 1; $("iso").checked = true; } }
+  else { SMOOTH = 1.5; $("smooth").value = 1.5; U.uIso.value = 0; $("iso").checked = false; }
+  applySmooth();
+}
+$("style").onclick = () => setStyle(!U.uStyle.value);
+$("iso").onchange = e => { U.uIso.value = e.target.checked ? 1 : 0; touch(); };
+$("selx").onclick = () => { selSet.clear(); syncSel(); };
+$("exag").oninput = e => { U.uExag.value = +e.target.value; touch(); };
+addEventListener("resize", resize);
+
+/* ---------- Start ---------- */
+async function main() {
+  if (!renderer.capabilities.isWebGL2) throw new Error("Your browser does not support WebGL2.");
+  phase("download");
+  const z = await loadData("data/");
+  phase("unpack"); await nextFrame();
+  meta = JSON.parse(new TextDecoder().decode(await z.get("meta.json")));
+  ({ bredde: W, hoejde: H, x0: X0, y0: Y0, celle_m: CELL } = meta.gitter);
+  years = meta.aar; MAXPOP = meta.kvantisering.maxpop; L = Math.log1p(MAXPOP);
+  for (let q = 1; q < 256; q++) lut[q] = Math.expm1(q / 255 * L);
+  idx = bitsToIndex(await z.get("maske.bin"), meta.antal_celler);
+  let prevQ = null;
+  for (const y of years) {                        // v2: later years are deltas mod 256 from the previous year
+    const q = await z.get(`pop_${y}.bin`);
+    if (meta.delta && prevQ) for (let k = 0; k < q.length; k++) q[k] = (q[k] + prevQ[k]) & 255;
+    qRaw[y] = prevQ = q;
+  }
+  cities = JSON.parse(new TextDecoder().decode(await z.get("byer.json"))).map(c => {
+    const [x, y] = moll(c.lon, c.lat); return { ...c, gx: Math.floor((x - X0) / CELL), gy: Math.floor((Y0 - y) / CELL) };
+  });
+
+  phase("build"); await nextFrame(); sub();
+  const maxT = renderer.capabilities.maxTextureSize;
+  FF = W <= maxT && H <= maxT ? 1 : 2; Wf = Math.ceil(W / FF); Hf = Math.ceil(H / FF);
+  Wc = Math.ceil(W / CF); Hc = Math.ceil(H / CF);
+
+  // land mask (GHSL + Natural Earth land, merged by the pipeline), linearly filtered
+  if (!z.has("land.bin")) throw new Error("data: land.bin missing");
+  const LF = FF; let landC = new Uint8Array(W * H);                // LF: land texture downscaling
+  { const lb = await z.get("land.bin");
+    for (let b = 0; b < lb.length; b++) { const v = lb[b]; if (v) for (let j = 0; j < 8; j++) if (v & (128 >> j)) { const i = b * 8 + j; if (i < landC.length) landC[i] = 255; } } }
+  if (FF > 1) landC = pool(landC, W, H, FF);                       // FF = 1: full resolution -> sharp coasts
+  const wx0 = X0 / 1e6, wy1 = Y0 / 1e6;
+  // countries: id grid (nearest neighbour), full or half resolution
+  if (z.has("lande.bin")) {
+    ctry = await z.get("lande.bin");
+    ctryNames = JSON.parse(new TextDecoder().decode(await z.get("lande.json")));
+    sub("build.countries"); let ct = ctry;
+    if (FF > 1) { ct = new Uint8Array(Wf * Hf); for (let y = 0; y < Hf; y++) for (let x = 0; x < Wf; x++) ct[y * Wf + x] = ctry[(y * FF) * W + x * FF]; }
+    U.uCtry.value = mkTex(ct, Wf, Hf, false);
+    U.uCW.value.set(X0 / 1e6, (Y0 - Hf * FF * CELL) / 1e6, (X0 + Wf * FF * CELL) / 1e6, Y0 / 1e6);
+    for (const c of cities) c.cid = ctry[c.gy * W + c.gx] || 0;
+  } else U.uCtry.value = mkTex(new Uint8Array(1), 1, 1, false);
+  const LW = Math.ceil(W / LF), LH = Math.ceil(H / LF);
+  U.uWorld.value.set(wx0, wy1 - LH * LF * CELL / 1e6, wx0 + LW * LF * CELL / 1e6, wy1);
+  U.uLand.value = mkTex(landC, LW, LH, true); sub("build.land");
+  U.uL.value = L; U.uMax.value = MAXPOP;
+
+  // no data yet: setYear() below fills every grid texture before anything is drawn (saves ~68 MB of zero grids at the peak)
+  initPoints(); sub("build.points");
+  { const W2 = Math.ceil(W / 2), H2 = Math.ceil(H / 2); texA = mkSlot(W2, H2); texB = mkSlot(W2, H2); }
+
+  sub("build.textures"); coarseMesh = mkMesh(Wc - 1, Hc - 1, true);
+  const cu = coarseMesh.material.uniforms;
+  cu.tA.value = texA.coarse; cu.tB.value = texB.coarse; setI2(cu.uStart, 0, 0); setI2(cu.uSize, Wc, Hc);
+  cu.uStep.value = 1; cu.uCell.value = CELL * CF / 1e6; cu.uOrig.value.set(X0 / 1e6, Y0 / 1e6);
+  patchMesh = mkMesh(PSX, PSY, false);
+  const pu = patchMesh.material.uniforms;
+  pu.tA.value = texA.full; pu.tB.value = texB.full; setI2(pu.uSize, Wf, Hf);
+  pu.uCell.value = CELL * FF / 1e6; pu.uOrig.value.set(X0 / 1e6, Y0 / 1e6);
+  patchMesh.visible = false;
+  const W2 = Math.ceil(W / 2), H2 = Math.ceil(H / 2);
+  LV_SHARP = [{ f: FF, tA: texA.full, tB: texB.full, w: Wf, h: Hf }];
+  LV_FAST = LV_FAST_RAW = [...LV_SHARP, ...(FF === 1 ? [{ f: 2, tA: texA.mid, tB: texB.mid, w: W2, h: H2 }] : []), { f: CF, tA: texA.coarse, tB: texB.coarse, w: Wc, h: Hc }];
+  fastMesh = mkMesh(1024, 512, false); fastMesh.material.uniforms.uOrig.value.set(X0 / 1e6, Y0 / 1e6); fastMesh.visible = false;
+  nearMesh = mkMesh(NSX, NSY, false); { const nu = nearMesh.material.uniforms; nu.tA.value = texA.full; nu.tB.value = texB.full; setI2(nu.uSize, Wf, Hf); nu.uCell.value = CELL * FF / 1e6; nu.uOrig.value.set(X0 / 1e6, Y0 / 1e6); } nearMesh.visible = false;
+
+  // large sea surface behind the map
+  const gm = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U,
+    vertexShader: `out vec2 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xy; gl_Position = projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `precision highp float; in vec2 vW; out vec4 o;
+      float grid(vec2 p, float s){ vec2 g = abs(fract(p/s-.5)-.5)/fwidth(p/s); return 1.-min(min(g.x,g.y),1.); }
+      uniform float uStyle, uGlobe;
+      void main(){ vec3 c = vec3(.86,.91,.95); c = mix(c, vec3(.70,.79,.87), grid(vW,.25)*.45); c = mix(c, vec3(.55,.66,.77), grid(vW,1.)*.7);
+      float f = smoothstep(30., 90., length(vW)); vec3 bg = uStyle > .5 ? vec3(.984,.953,.937) : vec3(.875,.914,.94);   // bg: the clear colour
+      o = vec4(mix(uStyle > .5 ? vec3(.985,.955,.94) : mix(c, vec3(.875,.914,.94), f), bg, min(1., 2.*uGlobe)),1.); }` });   // fades out as the map turns into the globe
+  groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), gm); groundMesh.position.z = -0.002; groundMesh.renderOrder = -1;   // drawn first: without depth (animation) it lies under everything
+  const om = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U,
+    vertexShader: `out vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.); }`,
+    fragmentShader: `precision highp float; in vec3 vP; out vec4 o;
+      float grid(vec2 p, float s){ vec2 g = abs(fract(p/s-.5)-.5)/fwidth(p/s); return 1.-min(min(g.x,g.y),1.); }
+      uniform float uStyle; void main(){ vec3 n = normalize(vP); vec2 ll = degrees(vec2(atan(n.y,n.x), asin(n.z)));
+        vec3 c = vec3(.86,.91,.95); c = mix(c, vec3(.70,.79,.87), grid(ll,5.)*.45); o = vec4(uStyle > .5 ? vec3(.985,.955,.94) : mix(c, vec3(.55,.66,.77), grid(ll,30.)*.7),1.); }` });
+  oceanMesh = new THREE.Mesh(new THREE.SphereGeometry(RS - 0.003, 128, 64), om);
+  scene.add(groundMesh, oceanMesh, coarseMesh, patchMesh, fastMesh, nearMesh);
+  setGlobe(true);
+
+  $("year").max = years.length - 1;
+  resize();
+  sub("build.meshes"); applySmooth(); sub("build.smooth");
+  setYear(years.indexOf(2025) >= 0 ? years.indexOf(2025) : years.length - 1);
+  { const v = START_VIEWS[START] || START_VIEWS.europe;  // start view: see START_VIEWS at the top
+    const [mx, my] = moll(v.lon, v.lat); cam.x = mx / 1e6; cam.y = my / 1e6; cam.d = v.d; cam.az = v.az; cam.tilt = v.tilt; shift.x = v.sx || 0; shift.y = v.sy || 0; syncFromCam(); }
+  U.uExag.value = 2; $("exag").value = 2; U.uIso.value = 0; $("iso").checked = false;
+  const selIso = (START_VIEWS[START] || START_VIEWS.europe).select, rus = selIso ? ctryNames.findIndex(n => n && n.iso === selIso) : -1;
+  sub("build.year"); if (rus > 0) setSel(rus); sub("build.select");
+  await loadCoast();                                   // nothing is drawn until here: drawing would compete with loading
+  endBar(); hqDone = false; touch(); let tShown = 0;
+  firstHQ = () => { const n = performance.now(); startup.ms.first = Math.round(n - tShown); startup.ms.total = Math.round(n - startup.t0); };   // debug only: the user may move first, so this time is not learnt
+  requestAnimationFrame(t => { prev = t; loop(t);      // draw the quick view at once and let the user move; sharp view follows when they hold still
+    tShown = performance.now(); startup.ms.shown = Math.round(tShown - startup.t0); $("load").remove(); canvas.focus(); });
+}
+main().catch(err => { msg("Error: " + err.message); console.error(err); });
+}
+</script>
+</body>
+</html>

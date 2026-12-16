@@ -1,0 +1,6 @@
+downloads/
+build/
+spikedata.zip
+web/data/
+spikemap.html
+*.part
