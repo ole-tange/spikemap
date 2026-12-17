@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Ole Tange -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -146,7 +148,7 @@ const PDEF = { download: 3000, unpack: 900, build: 1800, coast: 1200, borders: 3
 let pExp = { ...PDEF }; try { const v = JSON.parse(localStorage.getItem("spikemap-startup") || "null"); if (v) for (const k in PDEF) if (v[k] > 0) pExp[k] = Math.min(v[k], 3 * PDEF[k]); } catch (e) {}   // capped: one bad run must not ruin the bar
 let hiddenLoad = document.visibilityState !== "visible";   // a background tab pauses frames and timers: such a start is not learnt
 addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") hiddenLoad = true; });
-const startup = { t0: performance.now(), ms: {}, sub: {}, ver: 43 };
+const startup = { t0: performance.now(), ms: {}, sub: {}, ver: 44 };
 let subT = 0; const sub = k => { const n = performance.now(); if (k) startup.sub[k] = Math.round(n - subT); subT = n; };   // finer timing inside a phase
 let pCur = null, pStart = 0;
 const pTotal = () => PHASES.reduce((t, [k]) => t + pExp[k], 0);
@@ -189,8 +191,8 @@ async function loadData(dir) {
   let got = 0; const raw = {};
   const show = () => { setProgress(got / total); msg(`Loading data … ${(got / 1e6).toFixed(1)} / ${(total / 1e6).toFixed(1)} MB`); };
   await Promise.all(Object.entries(idxf).map(async ([name, f]) => {
-    const res = await fetch(dir + f.fil);
-    if (!res.ok) throw new Error("Could not load " + f.fil);
+    const res = await fetch(dir + f.file);
+    if (!res.ok) throw new Error("Could not load " + f.file);
     const rd = res.body.getReader(), parts = []; let n = 0;
     for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; got += value.length; show(); }
     const txt = new TextDecoder().decode(parts.length === 1 ? parts[0] : new Uint8Array(await new Blob(parts).arrayBuffer()));
@@ -644,7 +646,7 @@ function setYear(pos) {
   U.uMix.value = pmode ? (held ? 0 : t) : a === b ? a % 2 : b % 2 ? t : 1 - t;   // weight of tB (full grids: texB, slots by parity)
   const yv = years[a] + t * (years[b] - years[a]), yl = String(Math.round(yv));
   if ($("yr").textContent !== yl) { $("yr").textContent = yl; if (TL.on) TL.yrs.push([+yl, +(frameNow - TL.t0).toFixed(1)]); }
-  const tot = meta.totaler[years[a]] * (1 - t) + meta.totaler[years[b]] * t;
+  const tot = meta.totals[years[a]] * (1 - t) + meta.totals[years[b]] * t;
   $("tot").textContent = `${(tot / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`;
   if (document.activeElement !== $("year")) $("year").value = yearPos;   // never pull the slider back while it is being dragged
   if (sel) showSel();
@@ -655,7 +657,7 @@ function uiYear(p) {                              // cheap: year number, slider,
   const yl = String(Math.round(years[a] + t * (years[b] - years[a])));
   if ($("yr").textContent !== yl) { $("yr").textContent = yl; if (TL.on) TL.yrs.push([+yl, +(frameNow - TL.t0).toFixed(1)]); }
   $("year").value = p;
-  const tot = meta.totaler[years[a]] * (1 - t) + meta.totaler[years[b]] * t;
+  const tot = meta.totals[years[a]] * (1 - t) + meta.totals[years[b]] * t;
   $("tot").textContent = `${(tot / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`;
 }
 const touch = () => { dirty = true; hqDone = false; lastMove = performance.now(); };
@@ -754,7 +756,7 @@ function applyLabels(L) {
   for (let i = 0; i < L.length; i++) { const c = L[i];
     let el = pool2[i];
     if (!el) { el = document.createElement("div"); el.className = "city"; lblBox.appendChild(el); pool2.push(el); }
-    if (el.textContent !== c.navn) el.textContent = c.navn;
+    if (el.textContent !== c.name) el.textContent = c.name;
     el.style.opacity = c.op; el.classList.toggle("big", c.big);
     el.style.transform = `translate(${c.sx}px,${c.sy}px) translate(-50%,-100%)`; el.style.display = "";
   }
@@ -775,10 +777,10 @@ function computeLabels() {
     if (v3.z > 1 || v3.z < -1) continue;
     const sx = (v3.x + 1) / 2 * w, sy = (1 - v3.y) / 2 * h - 4;
     if (sx < 0 || sx > w || sy < 0 || sy > h) continue;
-    const big = i < 12, bw = c.navn.length * (big ? 8 : 6.5) + 4, bh = big ? 17 : 14;
+    const big = i < 12, bw = c.name.length * (big ? 8 : 6.5) + 4, bh = big ? 17 : 14;
     const box = [sx - bw / 2, sy - bh, sx + bw / 2, sy];
     if (placed.some(p => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1])) continue;
-    out.push({ navn: c.navn, sx, sy, big, op: other ? 0.35 : i < 40 ? 1 : 0.85 });
+    out.push({ name: c.name, sx, sy, big, op: other ? 0.35 : i < 40 ? 1 : 0.85 });
     placed.push(box);
   }
   return out;
@@ -1040,19 +1042,19 @@ let coastE = 1, brdLines = null, coastPath = null, coastCanvas = null, coastTex 
 async function loadCoast() {
   phase("coast"); await nextFrame();
   try {
-    sub(); const txt = await fetchText("data/kyst.json"); if (txt != null) { sub("coast.download"); const k = JSON.parse(txt); sub("coast.parse");
-    const e = k.enhed_m / 1e6, parts = [];             // one SVG path string, parsed natively: far faster than 441,000 lineTo calls
-    for (const d of k.ringe) { let x = 0, y = 0, sv = "M"; for (let i = 0; i < d.length; i += 2) { x += d[i]; y += d[i + 1]; sv += (i ? " " : "") + x + " " + y; } parts.push(sv + "Z"); }
+    sub(); const txt = await fetchText("data/coast.json"); if (txt != null) { sub("coast.download"); const k = JSON.parse(txt); sub("coast.parse");
+    const e = k.unit_m / 1e6, parts = [];             // one SVG path string, parsed natively: far faster than 441,000 lineTo calls
+    for (const d of k.rings) { let x = 0, y = 0, sv = "M"; for (let i = 0; i < d.length; i += 2) { x += d[i]; y += d[i + 1]; sv += (i ? " " : "") + x + " " + y; } parts.push(sv + "Z"); }
     const p = new Path2D(parts.join("")); coastE = e;
     sub("coast.path"); coastPath = p; coastCanvas = document.createElement("canvas");
     coastTex = new THREE.CanvasTexture(coastCanvas); coastTex.flipY = false; coastTex.minFilter = coastTex.magFilter = THREE.LinearFilter; coastTex.generateMipmaps = false;
     U.uLandHi.value = coastTex; sub("coast.texture"); touch(); }   // missing coast: skip it, borders still load
-  } catch (err) { console.warn("could not read kyst.json", err); }
+  } catch (err) { console.warn("could not read coast.json", err); }
   phase("borders"); await nextFrame();
   try {
-    const txt = await fetchText("data/graenser.json"); if (txt != null) {
-    const k = JSON.parse(txt), e = k.enhed_m / 1e6, seg = [];
-    for (const d of k.linjer) {
+    const txt = await fetchText("data/borders.json"); if (txt != null) {
+    const k = JSON.parse(txt), e = k.unit_m / 1e6, seg = [];
+    for (const d of k.lines) {
       let x = 0, y = 0; const pts = [];
       for (let i = 0; i < d.length; i += 2) { x += d[i]; y += d[i + 1]; pts.push(x * e, y * e); }
       for (let i = 2; i < pts.length; i += 2) seg.push(pts[i - 2], pts[i - 1], 0, pts[i], pts[i + 1], 0);
@@ -1060,7 +1062,7 @@ async function loadCoast() {
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(seg, 3));
     brdLines = new THREE.LineSegments(g, brdMat); brdLines.frustumCulled = false; brdLines.renderOrder = 2; scene.add(brdLines);
     touch(); }
-  } catch (err) { console.warn("could not read graenser.json", err); }
+  } catch (err) { console.warn("could not read borders.json", err); }
 }
 function drawCoast(r) {
   if (!coastPath) return;
@@ -1238,7 +1240,7 @@ function loop(now) {
       const yl = String(Math.round(years[a] + t * (years[b] - years[a])));
       if ($("yr").textContent !== yl) { $("yr").textContent = yl; TL.yrs.push([+yl, +(now - TL.t0).toFixed(1)]); }
       if (TEST >= 2) $("year").value = p;
-      if (TEST >= 3) { const tot = meta.totaler[years[a]] * (1 - t) + meta.totaler[years[b]] * t;
+      if (TEST >= 3) { const tot = meta.totals[years[a]] * (1 - t) + meta.totals[years[b]] * t;
         $("tot").textContent = `${(tot / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`; }
     } else {
       uiYear(p);                                      // year number, slider and total follow the clock every frame, whatever the map does
@@ -1404,9 +1406,9 @@ function hover(e) {
   const r = pop > 1000 ? 100 : 1;
   const b = document.createElement("b"); b.textContent = "≈ " + nf.format(Math.round(pop / r) * r) + " people";
   const s1 = document.createElement("div");
-  s1.textContent = `in ${CELL / 1000}×${CELL / 1000} km · ${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}` + (near && nd < 8 ? ` · near ${near.navn}` : "");
+  s1.textContent = `in ${CELL / 1000}×${CELL / 1000} km · ${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}` + (near && nd < 8 ? ` · near ${near.name}` : "");
   tip.append(b, s1);
-  if (id && ctryNames[id]) { const s2 = document.createElement("div"); s2.textContent = ctryNames[id].navn + (sel ? "" : " · click to select"); tip.append(s2); }
+  if (id && ctryNames[id]) { const s2 = document.createElement("div"); s2.textContent = ctryNames[id].name + (sel ? "" : " · click to select"); tip.append(s2); }
   tip.style.display = "block";
   tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
   tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
@@ -1431,7 +1433,7 @@ function showSel() {
   const box = $("sel");
   if (!sel) { box.hidden = true; return; }
   box.hidden = false;
-  const names = [...selSet].map(id => ctryNames[id] ? ctryNames[id].navn : "?");
+  const names = [...selSet].map(id => ctryNames[id] ? ctryNames[id].name : "?");
   $("selname").textContent = names.length <= 3 ? names.join(" + ") : names.slice(0, 2).join(" + ") + ` + ${names.length - 2} more`;
   const tot = selTotal();
   $("selpop").textContent = tot >= 1e6 ? (tot / 1e6).toLocaleString("en-GB", { maximumFractionDigits: 1 }) + " million people" : nf.format(Math.round(tot)) + " people";
@@ -1480,7 +1482,7 @@ for (const id of ["year", "exag", "smooth"]) { const el = $(id);
 $("year").oninput = e => { const v = +e.target.value; if (playing) setPlay(false);   // the slider and the year number follow at once; the map follows when the GPU is free
   pendingYear = v; const a = Math.floor(v), b = Math.min(years.length - 1, a + 1), t = v - a;
   $("yr").textContent = String(Math.round(years[a] + t * (years[b] - years[a])));
-  $("tot").textContent = `${((meta.totaler[years[a]] * (1 - t) + meta.totaler[years[b]] * t) / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`; };   // read the value first: stopping play rewrote the slider
+  $("tot").textContent = `${((meta.totals[years[a]] * (1 - t) + meta.totals[years[b]] * t) / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`; };   // read the value first: stopping play rewrote the slider
 for (const [b, p] of [["foldtop", "top"], ["foldbot", "bot"]]) $(b).onclick = () => { const m = $(p).classList.toggle("min"); $(b).textContent = m ? "+" : "–"; $(b).setAttribute("aria-expanded", !m); };
 addEventListener("keydown", e => { if ((e.key === "h" || e.key === "H") && e.target.tagName !== "INPUT") document.body.classList.toggle("hideui"); });
 /* flat <-> globe: animated over MORPH_MS. U.uGlobe goes smoothly from 0 (flat) to 1 (globe); in between the shaders blend each
@@ -1552,17 +1554,17 @@ async function main() {
   const z = await loadData("data/");
   phase("unpack"); await nextFrame();
   meta = JSON.parse(new TextDecoder().decode(await z.get("meta.json")));
-  ({ bredde: W, hoejde: H, x0: X0, y0: Y0, celle_m: CELL } = meta.gitter);
-  years = meta.aar; MAXPOP = meta.kvantisering.maxpop; L = Math.log1p(MAXPOP);
+  ({ width: W, height: H, x0: X0, y0: Y0, cell_m: CELL } = meta.grid);
+  years = meta.years; MAXPOP = meta.quantisation.maxpop; L = Math.log1p(MAXPOP);
   for (let q = 1; q < 256; q++) lut[q] = Math.expm1(q / 255 * L);
-  idx = bitsToIndex(await z.get("maske.bin"), meta.antal_celler);
+  idx = bitsToIndex(await z.get("mask.bin"), meta.cell_count);
   let prevQ = null;
   for (const y of years) {                        // v2: later years are deltas mod 256 from the previous year
     const q = await z.get(`pop_${y}.bin`);
     if (meta.delta && prevQ) for (let k = 0; k < q.length; k++) q[k] = (q[k] + prevQ[k]) & 255;
     qRaw[y] = prevQ = q;
   }
-  cities = JSON.parse(new TextDecoder().decode(await z.get("byer.json"))).map(c => {
+  cities = JSON.parse(new TextDecoder().decode(await z.get("cities.json"))).map(c => {
     const [x, y] = moll(c.lon, c.lat); return { ...c, gx: Math.floor((x - X0) / CELL), gy: Math.floor((Y0 - y) / CELL) };
   });
 
@@ -1579,9 +1581,9 @@ async function main() {
   if (FF > 1) landC = pool(landC, W, H, FF);                       // FF = 1: full resolution -> sharp coasts
   const wx0 = X0 / 1e6, wy1 = Y0 / 1e6;
   // countries: id grid (nearest neighbour), full or half resolution
-  if (z.has("lande.bin")) {
-    ctry = await z.get("lande.bin");
-    ctryNames = JSON.parse(new TextDecoder().decode(await z.get("lande.json")));
+  if (z.has("countries.bin")) {
+    ctry = await z.get("countries.bin");
+    ctryNames = JSON.parse(new TextDecoder().decode(await z.get("countries.json")));
     sub("build.countries"); let ct = ctry;
     if (FF > 1) { ct = new Uint8Array(Wf * Hf); for (let y = 0; y < Hf; y++) for (let x = 0; x < Wf; x++) ct[y * Wf + x] = ctry[(y * FF) * W + x * FF]; }
     U.uCtry.value = mkTex(ct, Wf, Hf, false);

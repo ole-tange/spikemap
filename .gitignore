@@ -1,6 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Ole Tange
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 downloads/
 build/
 spikedata.zip
 web/data/
 spikemap.html
 *.part
+__pycache__/
+.venv/
