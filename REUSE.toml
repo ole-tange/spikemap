@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Ole Tange
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+version = 1
+
+# The GitHub Pages site: spikemap.html from 'make pages' (web/index.html with the data, three.js and fonts inside)
+[[annotations]]
+path = "index.html"
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "2026 Ole Tange",
+    "2010-2024 Three.js Authors",
+    "2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)",
+    "2013 The Antonio Project Authors (https://github.com/googlefonts/antonioFont)",
+    "European Commission, Joint Research Centre (GHSL GHS-POP R2023A)",
+]
+SPDX-License-Identifier = "GPL-3.0-or-later AND MIT AND OFL-1.1 AND CC-BY-4.0"
+SPDX-FileComment = "Cities, countries, coastline and borders: Natural Earth (public domain)"
+
+[[annotations]]
+path = ".nojekyll"
+SPDX-FileCopyrightText = "2026 Ole Tange"
+SPDX-License-Identifier = "GPL-3.0-or-later"

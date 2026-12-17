@@ -6,6 +6,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 # World population in 3D – spike map
 
+**Live:** <https://ole-tange.github.io/spikemap/>
+
 An interactive 3D population spike map of the whole world. It runs in the browser as a single page (three.js, WebGL2). Every 5 km cell is raised by its population and coloured from green to red. You can show it as a globe or a flat map, move a year slider from 1975 to 2030 (or press **Play**), and click a country to highlight it. The panel also has a **Height** slider, a **Smoothing** slider (Gaussian, in 5 km cells; 0 = raw cells), a **Rayshader style** button that switches to a look inspired by rayshader maps, and a **Selected country only** checkbox.
 
 ## What is in here
@@ -15,6 +17,7 @@ An interactive 3D population spike map of the whole world. It runs in the browse
 | `Makefile` | Downloads the source data and builds everything, re-running only the steps whose inputs changed |
 | `make_spikedata.py` | The pipeline steps the Makefile calls |
 | `web/index.html` | The map page. It reads its data from `web/data/` |
+| `index.html` | The GitHub Pages site: a copy of the offline `spikemap.html` (`make pages`) |
 | `LICENSES/`, `COPYING` | The license text (GPL-3.0-or-later) |
 
 ## Requirements
@@ -37,6 +40,7 @@ Options:
 - `make YEARS="2000 2025" web` builds only the years you list, which makes a quick test.
 - `make spikemap.html` (or `make standalone`) builds only the offline file.
 - `make fixdata` (or `python3 make_spikedata.py fixdata web/data`) post-processes an existing `web/data/` in place without the sources: Crimea to Ukraine, drops the Perekop line, fills coastal cells with the nearest country, adds Antarctica and adds Natural Earth land to the land mask. It also renames data built with the old Danish file and key names (`byer`, `lande`, `kyst`, `graenser`, …) to the English ones the page now reads. It is safe to run more than once. Data built before these fixes moved into the pipeline needs either `make web` or `make fixdata`, because the page no longer does them itself.
+- `make pages` copies `spikemap.html` to `index.html`, which GitHub Pages serves from the repository root. Commit it to update the site.
 - `make reuse` checks with [REUSE](https://reuse.software) that every file states its copyright and license (needs `pip install reuse`).
 - `make clean` deletes the generated data but keeps the downloads.
 

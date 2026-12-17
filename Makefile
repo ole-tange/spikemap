@@ -10,6 +10,7 @@
 #   make YEARS="2000 2025" -> selected years only (quick test)
 #   make web          -> web/data/: everything the web map (web/index.html) needs
 #   make standalone   -> spikemap.html: one ~21 MB file with all data, three.js and fonts inside, works offline by double-click
+#   make pages        -> index.html: a copy of spikemap.html for GitHub Pages (commit it to publish)
 #   make fixdata      -> applies Crimea/Perekop/coastal fill/Antarctica/NE land to an existing web/data/ in place (no sources needed)
 #   make reuse        -> checks that every file states its copyright and license (https://reuse.software)
 #   make clean        -> deletes build/ (generated data), keeps downloads
@@ -39,7 +40,7 @@ AGG          := $(foreach y,$(YEARS),$(BUILD)/$(KM)km/pop_$(y).npz)
 CITIES       := $(BUILD)/cities_$(MINPOP).json
 COUNTRIES    := $(BUILD)/$(KM)km/countries.npz
 
-.PHONY: all clean distclean downloads web standalone fixdata reuse FORCE
+.PHONY: all clean distclean downloads web standalone pages fixdata reuse FORCE
 .DELETE_ON_ERROR:
 
 all: $(DATAZIP) web standalone
@@ -142,6 +143,12 @@ spikemap.html: web/data/data.json web/index.html $(DL)/three.module.js $(FONTS) 
 REUSE        ?= reuse
 reuse:
 	$(REUSE) lint
+
+# GitHub Pages serves the repository root: index.html is the offline single file
+pages: index.html
+
+index.html: spikemap.html
+	cp $< $@
 
 clean:
 	rm -rf $(BUILD) $(DATAZIP) web/data spikemap.html
