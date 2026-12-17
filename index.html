@@ -80,6 +80,12 @@ body.rs .city.big{font-size:17px}
 #load div{width:min(360px,80vw);text-align:center;background:rgba(223,233,240,.88);padding:14px 22px 20px;border-radius:12px;box-shadow:0 4px 24px rgba(14,34,51,.18)}
 #lbar{display:block;height:8px;border-radius:4px;background:rgba(14,34,51,.12);overflow:hidden}
 #lfill{display:block;height:100%;background:#c8423c;transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+#about{min-height:28px;padding:0 9px;font-size:13px}
+#aboutd{width:min(640px,calc(100% - 24px));max-height:calc(100% - 48px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-size:14px}
+#aboutd::backdrop{background:rgba(14,34,51,.35)}
+#aboutd h2{font:700 20px "Red Hat Display",sans-serif;margin:0 0 6px}#aboutd h3{font:700 15px "Red Hat Display",sans-serif;margin:14px 0 4px}
+#aboutd p{margin:0}#aboutd ul{margin:0;padding-left:18px}#aboutd a{color:var(--acc)}#aboutd details{margin-top:8px}#aboutd summary{cursor:pointer}
+#aboutd pre{white-space:pre-wrap;font-size:11px;max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:8px}#aboutd form{margin-top:12px;text-align:right}
 @media(max-width:600px){#top{padding:10px 12px}.yr{font-size:34px}.keys{display:none}}
 </style>
 <canvas id="c" tabindex="0" aria-label="3D map of world population"></canvas>
@@ -87,7 +93,7 @@ body.rs .city.big{font-size:17px}
 <div id="tip"></div>
 <div id="hq" hidden>Fast view</div>
 <button id="dbgb" title="Show camera parameters" hidden>Debug</button>
-<div id="dbg" hidden><pre id="dbgt"></pre><button id="dbgy" aria-pressed="false" title="Play test levels: each adds one part of the normal update">Test: off</button> <button id="dbgc">Copy</button> <button id="dbgx">Close</button></div>
+<div id="dbg" hidden><pre id="dbgt"></pre><button id="dbgc">Copy</button> <button id="dbgx">Close</button></div>
 <button id="nord" title="North up (N)" aria-label="Rotate north up"><svg viewBox="-20 -20 40 40" width="34" height="34"><g id="nal"><path d="M0-15 6 2H-6Z" fill="#c8423c"/><path d="M0 15 6 2H-6Z" fill="#8aa0b0"/></g><text y="-6" x="0" font-size="0" fill="none">N</text></svg></button>
 
 <div class="pan" id="top">
@@ -99,6 +105,83 @@ body.rs .city.big{font-size:17px}
   <div class="keys"><kbd>+</kbd><kbd>−</kbd> zoom · <kbd>←↑→↓</kbd> move · <kbd>Ctrl</kbd>+<kbd>←→</kbd> rotate · <kbd>Ctrl</kbd>+<kbd>↑↓</kbd> / <kbd>PgUp</kbd><kbd>PgDn</kbd> tilt · <kbd>Q</kbd><kbd>E</kbd> rotate · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move the view · <kbd>N</kbd> north up · <kbd>G</kbd> globe/flat · <kbd>H</kbd> hide panels<br>Mouse: drag moves, right-click/Shift-drag rotates, wheel zooms · click selects a country, <kbd>Ctrl</kbd>+click adds/removes one, <kbd>Esc</kbd> deselects</div>
 </div>
 
+<dialog id="aboutd" aria-labelledby="abh">
+  <h2 id="abh">World population in 3D</h2>
+  <p>Version <span id="abv"></span> · © 2026 Ole Tange · <a href="https://github.com/ole-tange/spikemap" target="_blank" rel="noopener">Source code</a>, free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License, version 3 or later</a>.</p>
+  <h3>Data</h3>
+  <ul>
+    <li>Population: <a href="https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/" target="_blank" rel="noopener">GHSL GHS-POP R2023A</a>, European Commission, Joint Research Centre (JRC), under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Summed from 1 km to 5 km cells and stored with 8-bit log precision.</li>
+    <li>Cities, countries, coastline and borders: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, public domain. Crimea is shown as part of Ukraine.</li>
+  </ul>
+  <h3>Software and fonts</h3>
+  <ul>
+    <li><a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r170, © 2010-2024 Three.js Authors, MIT License.</li>
+    <li>Red Hat Display and Red Hat Text, © 2024 The Red Hat Project Authors. Antonio, © 2013 The Antonio Project Authors. SIL Open Font License 1.1.</li>
+  </ul>
+  <details><summary>MIT License (three.js)</summary><pre>MIT License
+
+Copyright 2010-2024 Three.js Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
+  <details><summary>SIL Open Font License 1.1 (fonts)</summary><pre>SIL OPEN FONT LICENSE
+
+Version 1.1 - 26 February 2007
+
+PREAMBLE
+
+The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+
+&quot;Font Software&quot; refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting, or substituting — in part or in whole — any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+
+TERMINATION
+
+This license becomes null and void if any of the above conditions are not met.
+
+DISCLAIMER
+
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
 <div class="pan" id="bot">
   <button class="fold" id="foldbot" aria-expanded="true" aria-label="Collapse toolbar">–</button>
   <button id="play" aria-pressed="false">▶ Play</button>
@@ -108,6 +191,7 @@ body.rs .city.big{font-size:17px}
   <label title="Gaussian smoothing of the population, in 5 km cells (0 = raw cells)">Smoothing <input id="smooth" type="range" min="0" max="4" step="0.25" value="1.5"></label>
   <button id="style" aria-pressed="false" title="Switch between the classic look and a look inspired by Terence Teo's rayshader maps">Rayshader style</button>
   <span class="tot" id="src">GHSL GHS-POP R2023A, EC JRC (CC BY 4.0) · Natural Earth</span>
+  <button id="about" title="Version, sources and licenses">About</button>
 </div>
 
 <div id="load"><div><h1 style="font-size:26px">World population in 3D</h1><p id="lmsg">Loading data …</p><span id="lbar"><span id="lfill"></span></span></div></div>
@@ -150,7 +234,8 @@ const PDEF = { download: 3000, unpack: 900, build: 1800, coast: 1200, borders: 3
 let pExp = { ...PDEF }; try { const v = JSON.parse(localStorage.getItem("spikemap-startup") || "null"); if (v) for (const k in PDEF) if (v[k] > 0) pExp[k] = Math.min(v[k], 3 * PDEF[k]); } catch (e) {}   // capped: one bad run must not ruin the bar
 let hiddenLoad = document.visibilityState !== "visible";   // a background tab pauses frames and timers: such a start is not learnt
 addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") hiddenLoad = true; });
-const startup = { t0: performance.now(), ms: {}, sub: {}, ver: 44 };
+const VERSION = "1.0.0";                             // also in NEWS; bump both for a release
+const startup = { t0: performance.now(), ms: {}, sub: {}, ver: VERSION };
 let subT = 0; const sub = k => { const n = performance.now(); if (k) startup.sub[k] = Math.round(n - subT); subT = n; };   // finer timing inside a phase
 let pCur = null, pStart = 0;
 const pTotal = () => PHASES.reduce((t, [k]) => t + pExp[k], 0);
@@ -1098,7 +1183,7 @@ function render(hq) {
   if (brdLines) { const bu = brdMat.uniforms, lv = playing && LVP ? LVP[0] : LV_SHARP[0]; bu.tA.value = lv.tA; bu.tB.value = lv.tB; setI2(bu.uSize, lv.w, lv.h);
     bu.uOrig.value.set(X0 / 1e6, Y0 / 1e6); bu.uCell.value = CELL * lv.f / 1e6; bu.uLift.value = cam.d * 0.0015; }
   let tr = performance.now(); renderer.render(scene, camera); const tg = performance.now();
-  if (TEST === 5 && playing) { for (const e of pool2) e.style.display = "none"; } else drawLabels(); TL.gl = tg - tr; TL.lbl = performance.now() - tg;
+  drawLabels(); TL.gl = tg - tr; TL.lbl = performance.now() - tg;
   $("hq").textContent = hq ? "Sharp view" : "Fast view";
   $("nal").setAttribute("transform", `rotate(${-cam.az * 180 / Math.PI})`);
 }
@@ -1137,7 +1222,7 @@ function startView(keepSize) {                              // like render(false
   }
   items.sort((x, y) => (x.o.renderOrder || 0) - (y.o.renderOrder || 0));   // borders (transparent) last
   const t0 = performance.now();
-  vjob = { all: resized, items, i: 0, labels: TEST === 5 ? [] : computeLabels(), az: cam.az, t0: frameNow };
+  vjob = { all: resized, items, i: 0, labels: computeLabels(), az: cam.az, t0: frameNow };
   TL.lbl = performance.now() - t0;
 }
 function stepView(n) {                              // draw n pieces; when all are drawn, show the image and its labels
@@ -1180,8 +1265,7 @@ function gpuPoll() {
 const PLAY_SPEED = 2;                                 // data steps (5 years) per second -> one label year every 1000 / (2 * 5) = 100 ms
 const TL = { on: false, t0: 0, frames: [], yrs: [], sw: null, gl: 0, lbl: 0 };
 let renderFence = null, skipped = 0, yearPosClock = 0;
-let frameNow = 0, play0 = null, TEST = 0;   // Play test level (Debug panel), each adds one part: 1 year number, 2 + slider, 3 + total, 4 + data (setYear, no drawing), 5 + drawing without city labels
-const TESTS = ["off", "1 year", "2 + slider", "3 + total", "4 + data", "5 + render, no labels"];
+let frameNow = 0, play0 = null;
 function playStats() {
   if (!TL.frames.length) return null;
   const r1 = v => +v.toFixed(1), st = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y);
@@ -1237,18 +1321,8 @@ function loop(now) {
     const end = p >= years.length - 1; if (end) p = years.length - 1;
     yearPosClock = p;
     TL.sw = null;
-    if (TEST && TEST < 4) {                           // test levels 1-3: no data, no GPU, no drawing
-      yearPos = p; const a = Math.floor(p), b = Math.min(years.length - 1, a + 1), t = p - a;
-      const yl = String(Math.round(years[a] + t * (years[b] - years[a])));
-      if ($("yr").textContent !== yl) { $("yr").textContent = yl; TL.yrs.push([+yl, +(now - TL.t0).toFixed(1)]); }
-      if (TEST >= 2) $("year").value = p;
-      if (TEST >= 3) { const tot = meta.totals[years[a]] * (1 - t) + meta.totals[years[b]] * t;
-        $("tot").textContent = `${(tot / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} billion people`; }
-    } else {
-      uiYear(p);                                      // year number, slider and total follow the clock every frame, whatever the map does
-      if (end) setYear(p);
-      else if (TEST === 4 && !gpuBusy) setYear(p);    // test 4: data without drawing
-    }
+    uiYear(p);                                        // year number, slider and total follow the clock every frame, whatever the map does
+    if (end) setYear(p);
     tSet = performance.now() - w0;
     if (end) setPlay(false);
   }
@@ -1265,9 +1339,8 @@ function loop(now) {
   }
   if (pendingYear !== null && !gpuBusy && !playing) { const v = pendingYear; pendingYear = null; setYear(v); }
   const idle = now - lastMove > 260 && !keys.size && !drag && !playing && !morph;
-  const skip = playing && TEST >= 1 && TEST <= 4;
   let sent = false;
-  if (playing && !skip) {                             // sliced: preparation step(s), then pieces of the map image, within GPU_BUDGET
+  if (playing) {                             // sliced: preparation step(s), then pieces of the map image, within GPU_BUDGET
     if (!gpuBusy) {
       let budget = GPU_BUDGET;
       if (playJob) { gpuT("gpu_prep", fr, () => runPlayJob(fr, Math.max(1, Math.floor(budget / prepEst))), ms => { prepEst = Math.max(0.5, 0.7 * prepEst + 0.3 * ms / (fr.psteps || 1)); }); budget -= (fr.psteps || 1) * prepEst; sent = true; }
@@ -1277,14 +1350,13 @@ function loop(now) {
       dirty = false;
     }
   } else
-  if (dirty && !skip && !gpuBusy) { const r0 = performance.now(); gpuT("gpu_render", fr, () => render(false)); dirty = false; tRnd = performance.now() - r0; sent = true; }
+  if (dirty && !gpuBusy) { const r0 = performance.now(); gpuT("gpu_render", fr, () => render(false)); dirty = false; tRnd = performance.now() - r0; sent = true; }
   else if (idle && !hqDone && !gpuBusy) { render(true); hqDone = true; sent = true;
     if (firstHQ) { const r = firstHQ; firstHQ = null; requestAnimationFrame(() => r()); } }
   if (TL.last) dtAvg = 0.8 * dtAvg + 0.2 * Math.min(200, now - TL.last);
-  if (playJob && playing && skip && TEST === 4 && !gpuBusy) { gpuT("gpu_prep", fr, () => runPlayJob(fr)); sent = true; }
   if (sent) { renderFence = glx.fenceSync(glx.SYNC_GPU_COMMANDS_COMPLETE, 0); glx.flush(); }   // the next frame waits for all of this.
   // flush: without drawing to the screen Chrome kept the commands (and the fence) back, so the fence never came true
-  if ((prepJob || rankJob) && !(playing && TEST >= 1 && TEST <= 3)) tPrep = runPrep(playing ? 4 : 12);      // prefetch the next year in small slices
+  if (prepJob || rankJob) tPrep = runPrep(playing ? 4 : 12);      // prefetch the next year in small slices
   if (TL.on && TL.frames.length < 5000) {
     const r1 = v => +v.toFixed(1), last = TL.frames[TL.frames.length - 1];
     TL.frames.push(Object.assign(fr, { t: r1(now - TL.t0), dt: last ? r1(now - TL.last) : 0, yr: +$("yr").textContent, work: r1(performance.now() - w0),
@@ -1298,6 +1370,10 @@ function loop(now) {
 /* ---------- Input ---------- */
 const KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "=", "-", "_", "PageUp", "PageDown", "q", "Q", "e", "E", "w", "W", "a", "A", "s", "S", "d", "D"]);
 let ctrlDown = false;
+const aboutD = $("aboutd");
+$("abv").textContent = VERSION;
+$("about").onclick = () => { keys.clear(); aboutD.showModal(); };
+addEventListener("keydown", e => { if (aboutD.open) e.stopImmediatePropagation(); }, true);   // the map ignores keys while About is open (Esc still closes it)
 addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT" && e.key.startsWith("Arrow")) return;
   ctrlDown = e.ctrlKey;
@@ -1521,11 +1597,10 @@ function camParams() {
   const lon = Math.atan2(gP.y, gP.x) * 180 / Math.PI, lat = Math.asin(Math.max(-1, Math.min(1, gP.z))) * 180 / Math.PI;
   return { lon: +lon.toFixed(3), lat: +lat.toFixed(3), az: +cam.az.toFixed(4), d: +cam.d.toFixed(3), tilt: +cam.tilt.toFixed(4),
     exag: +U.uExag.value.toFixed(3), globe: globe(), iso: !!U.uIso.value, year: years[Math.round(yearPos)],
-    w: innerWidth, h: innerHeight, fov: camera.fov, shift: { x: +shift.x.toFixed(4), y: +shift.y.toFixed(4) }, startup_ms: startup.ms, guess_ms: startup.exp, sub_ms: startup.sub, ver: startup.ver, skipped_total: skipped, test: TESTS[TEST], tiles: +tileFrac.toFixed(2), gpu_timer: !!tqx, smooth: SMOOTH, play: playStats() };
+    w: innerWidth, h: innerHeight, fov: camera.fov, shift: { x: +shift.x.toFixed(4), y: +shift.y.toFixed(4) }, startup_ms: startup.ms, guess_ms: startup.exp, sub_ms: startup.sub, ver: startup.ver, skipped_total: skipped, tiles: +tileFrac.toFixed(2), gpu_timer: !!tqx, smooth: SMOOTH, play: playStats() };
 }
 function showDbg() { $("dbgt").textContent = JSON.stringify(camParams()).replace(/,"/g, ', "').replace(/":/g, '": '); }   // compact: fills the width, few lines
 $("dbgb").onclick = () => { $("dbg").hidden = !$("dbg").hidden; $("hq").hidden = $("dbg").hidden; if (!$("dbg").hidden) showDbg(); };   // the view-quality badge is a debug aid
-$("dbgy").onclick = () => { TEST = (TEST + 1) % TESTS.length; $("dbgy").textContent = "Test: " + TESTS[TEST]; $("dbgy").setAttribute("aria-pressed", TEST > 0); };
 $("dbgx").onclick = () => { $("dbg").hidden = true; $("hq").hidden = true; };
 $("nord").addEventListener("dblclick", () => {         // hidden debug: double-click the compass
   const show = $("dbgb").hidden; $("dbgb").hidden = !show; if (!show) { $("dbg").hidden = true; $("hq").hidden = true; } });

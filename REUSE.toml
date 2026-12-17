@@ -22,3 +22,8 @@ SPDX-FileComment = "Cities, countries, coastline and borders: Natural Earth (pub
 path = ".nojekyll"
 SPDX-FileCopyrightText = "2026 Ole Tange"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "NEWS"
+SPDX-FileCopyrightText = "2026 Ole Tange"
+SPDX-License-Identifier = "GPL-3.0-or-later"

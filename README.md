@@ -27,6 +27,10 @@ An interactive 3D population spike map of the whole world. It runs in the browse
 - `curl` and `make`
 - About 4 GB of disk for the downloads and about 4 GB of RAM per parallel job
 
+## Download
+
+The [releases](https://github.com/ole-tange/spikemap/releases) have `spikemap.html`, the whole map in one file that opens by double-click and works offline, and `spikedata.zip`, the packed population data. With `spikedata.zip` in the top folder, `make -o spikedata.zip web standalone` builds the web data and the offline file without the 3 GB GHSL download.
+
 ## Build
 
 ```sh
@@ -77,6 +81,7 @@ The default start is a view over Northern Europe. Open the page with `?start=rus
 | Touch | One finger pans; two fingers pinch to zoom, twist to rotate, and move up/down to tilt |
 | Other keys | `N` or the compass button turns north up, `G` switches globe/flat, `H` hides the panels |
 | Countries | Click a country to select it, `Ctrl`/`Cmd`+click to add or remove one (multi-select), `Esc` to deselect |
+| About | The **About** button shows the version, the data sources and the licenses |
 | Debug | Double-click the compass to show the **Debug** button. It shows the view parameters (lon, lat, az, d, tilt, shift, …) and start-up timings |
 
 ## Data and notes

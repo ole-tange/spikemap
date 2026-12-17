@@ -1,0 +1,32 @@
+Spikemap NEWS
+
+* Version 1.0.0 (2026-12-17)
+
+First release.
+
+** The map
+
+- An interactive 3D spike map of world population from 1975 to 2030
+  in 5 km cells, as a globe or a flat map with an animated switch.
+- Play runs through the years with a steady year counter.
+- Height and Smoothing sliders, and a look inspired by rayshader maps.
+- Click a country to select it (Ctrl/Cmd+click for several), with its
+  population and an option to show only the selected countries.
+- Keyboard, mouse and touch controls. After N, left and right follow
+  the latitude around the pole.
+- About shows the version, the data sources and the licenses.
+
+** The build
+
+- 'make' downloads GHSL GHS-POP R2023A and Natural Earth and builds
+  the web data, and spikemap.html: one file with all data, three.js
+  and the fonts inside, which works offline.
+- 'make pages' copies spikemap.html to index.html for GitHub Pages.
+- 'make reuse' checks the license information (REUSE).
+- 'make fixdata' updates an old web/data/ in place, including data
+  built with the earlier Danish file and key names.
+
+** License
+
+- The code is GPL-3.0-or-later. The data keeps its own licenses:
+  GHSL under CC BY 4.0, Natural Earth in the public domain.
